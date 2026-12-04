@@ -51,7 +51,8 @@ class TestErrorInfo(unittest.TestCase):
                 custom_file_id = '',
                 webhook_id = '',
                 email_action_id = '',
-                email_domain_id = ''
+                email_domain_id = '',
+                job_id = ''
             )
         else:
             return ErrorInfo(

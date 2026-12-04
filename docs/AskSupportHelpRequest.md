@@ -6,7 +6,7 @@ A question about DocSpring. Never include secrets, credentials or your users' da
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**question** | **str** | What you want to know, in a sentence or two. For a follow-up question, include what was asked and answered before that matters to it: each request is answered by itself. | 
+**question** | **str** | What you want to know, in a sentence or two. For a follow-up, send the questions and answers so far as `conversation`. | 
 **tool** | **str** | The API operation, MCP tool or CLI command involved, if any. | [optional] 
 **error** | **str** | The exact error text, if any. | [optional] 
 **conversation** | [**List[SupportHelpTurn]**](SupportHelpTurn.md) | For a chat: the questions and answers so far, oldest first, when `question` follows on from them. At most 40 turns: start a new conversation after that. | [optional] 

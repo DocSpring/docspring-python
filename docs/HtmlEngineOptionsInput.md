@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **height** | **str** | The page height for the `Custom` format, with a unit, from 0.05in to 200in. | [optional] 
 **scale** | **float** | How much to scale the page, from 0.1 to 2, such as `0.8`. `1` prints it at its normal size. | [optional] 
 **landscape** | **bool** | Print pages in landscape orientation. | [optional] 
-**print_background** | **bool** | Print background colors and images. | [optional] 
+**print_background** | **bool** | Print the background the template's CSS gives the whole page (on `html` or `body`), inside the page margins. Other elements' backgrounds always print. | [optional] 
 **margin_top** | **str** | The top margin, with a unit, such as `1in` or `20mm`. The top and bottom margins together must be less than the page's height. | [optional] 
 **margin_bottom** | **str** | The bottom margin, with a unit. | [optional] 
 **margin_left** | **str** | The left margin, with a unit. The left and right margins together must be less than the page's width. | [optional] 

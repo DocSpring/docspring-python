@@ -31,6 +31,8 @@ from docspring.models.template_defaults_input import TemplateDefaultsInput
 from docspring.models.template_field_dependency_input import TemplateFieldDependencyInput
 from docspring.models.template_form_mode import TemplateFormMode
 from docspring.models.template_form_section_input import TemplateFormSectionInput
+from docspring.models.template_html_engine import TemplateHTMLEngine
+from docspring.models.template_page_list_input import TemplatePageListInput
 from docspring.models.template_signer_role_input import TemplateSignerRoleInput
 from typing import Optional, Set
 from typing_extensions import Self
@@ -45,6 +47,7 @@ class UpdateTemplateRequest(BaseModel):
     output_format: Optional[OutputFormat] = Field(default=None, description="What each submission makes unless its request sets `output_formats`: `docx` (a Word document), `odt` (an OpenDocument file, converted from the Word document) or `pdf`. A Word template's is chosen when it's created; other templates always make PDFs. A Word template that encrypts its PDFs makes PDFs, because Word documents and OpenDocument files can't be password-protected.")
     parent_folder_id: Optional[StrictStr] = Field(default=None, description="The ID of the folder the template is in. Null for a template at the root. Setting it moves the template and all of its published versions.")
     locked: Optional[StrictBool] = Field(default=None, description="A locked template can't be changed or deleted until it's unlocked (`locked` can always be changed).")
+    page_list: Optional[TemplatePageListInput] = Field(default=None, description="A PDF template's pages in the order its generated PDFs have them, when they've been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF's pages in order, and for other templates. Setting it to null puts the PDF's pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page's fields are kept, and left out of the template's fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of `pages`), but not removed from `blank_pages`.")
     add_signature_request_submission_id_footers: Optional[StrictBool] = Field(default=None, description="Print the submission ID in the footer of each page of PDFs signed through signature requests.")
     ai_field_naming_language: Optional[AiFieldNamingLanguage] = Field(default=None, description="The language AI field setup names fields in: `auto` uses the form's language when it's written in the Latin alphabet without accents, and English otherwise; `english` always uses English; `form_language` uses the form's language and script. New templates take it from your account's template settings. Null for HTML templates.")
     allow_additional_properties: Optional[StrictBool] = Field(default=None, description="Accept submission data with properties that aren't fields of the template.")
@@ -91,12 +94,14 @@ class UpdateTemplateRequest(BaseModel):
     header_html: Optional[StrictStr] = Field(default=None, description="The HTML printed at the top of each page of an HTML template.")
     footer_html: Optional[StrictStr] = Field(default=None, description="The HTML printed at the bottom of each page of an HTML template.")
     html_engine_options: Optional[HtmlEngineOptionsInput] = Field(default=None, description="Null resets the options to their defaults.")
-    html_escape_data: Optional[StrictBool] = Field(default=None, description="Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.")
+    html_escape_data: Optional[StrictBool] = Field(default=None, description="Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.")
+    markdown: Optional[StrictBool] = Field(default=None, description="Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates.")
+    html_engine: Optional[TemplateHTMLEngine] = Field(default=None, description="What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates.")
     layout: Optional[Dict[str, Any]] = Field(default=None, description="A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.")
     override_account_expiry: Optional[StrictBool] = Field(default=None, description="Whether the template's own expiry (`expire_submissions`, `expire_after` and `expiration_interval`) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account's expiry settings do. Turning `expire_submissions` on also turns this on, unless the same request sets it, and so does creating a template with `expire_submissions` on or off.")
     sync_fields: Optional[StrictBool] = Field(default=None, description="Add a field for each value the template's code or layout reads for the first time, with a type worked out from how it's used. Existing fields keep their settings, and a field you deleted while the code still read the value stays deleted. Default true. Set it to false to manage the fields yourself with the fields endpoints: a form field whose field isn't on the template then fails its submissions and previews. Only for HTML templates and page designs: a Word template takes it with its document, in PUT /templates/{template_id}/document or PUT /templates/{template_id}/document/upload.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "output_format", "parent_folder_id", "locked", "add_signature_request_submission_id_footers", "ai_field_naming_language", "allow_additional_properties", "allow_skipping_optional_fields", "continue_before_optional_fields", "default_form_mode", "editable_submissions", "embed_domains", "embed_edit_allow_settings", "embed_edit_allow_versioning", "embed_edit_allow_document_replacement", "encrypt_pdfs", "encrypt_pdfs_password", "expire_submissions", "expire_after", "expiration_interval", "merge_audit_trail_pdf", "parse_dates_using_template_date_format", "public_submissions", "public_web_form", "redirect_url", "signature_request_email_attachments", "signature_request_from_address", "signature_request_include_signing_token", "signature_request_from_name", "signature_request_notification_emails", "signature_request_reply_to", "signature_request_signing_url", "success_title", "success_message", "show_fill_again_button", "form_sections_in_order", "slack_webhook_url", "defaults", "field_dependencies", "field_groups", "form_sections", "signer_roles", "signature_request_cc", "predefined_fields", "predefined_fields_sample_data", "html", "scss", "header_html", "footer_html", "html_engine_options", "html_escape_data", "layout", "override_account_expiry", "sync_fields"]
+    __properties: ClassVar[List[str]] = ["name", "description", "output_format", "parent_folder_id", "locked", "page_list", "add_signature_request_submission_id_footers", "ai_field_naming_language", "allow_additional_properties", "allow_skipping_optional_fields", "continue_before_optional_fields", "default_form_mode", "editable_submissions", "embed_domains", "embed_edit_allow_settings", "embed_edit_allow_versioning", "embed_edit_allow_document_replacement", "encrypt_pdfs", "encrypt_pdfs_password", "expire_submissions", "expire_after", "expiration_interval", "merge_audit_trail_pdf", "parse_dates_using_template_date_format", "public_submissions", "public_web_form", "redirect_url", "signature_request_email_attachments", "signature_request_from_address", "signature_request_include_signing_token", "signature_request_from_name", "signature_request_notification_emails", "signature_request_reply_to", "signature_request_signing_url", "success_title", "success_message", "show_fill_again_button", "form_sections_in_order", "slack_webhook_url", "defaults", "field_dependencies", "field_groups", "form_sections", "signer_roles", "signature_request_cc", "predefined_fields", "predefined_fields_sample_data", "html", "scss", "header_html", "footer_html", "html_engine_options", "html_escape_data", "markdown", "html_engine", "layout", "override_account_expiry", "sync_fields"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -140,6 +145,9 @@ class UpdateTemplateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of page_list
+        if self.page_list:
+            _dict['page_list'] = self.page_list.to_dict()
         # override the default output from pydantic by calling `to_dict()` of defaults
         if self.defaults:
             _dict['defaults'] = self.defaults.to_dict()
@@ -190,6 +198,11 @@ class UpdateTemplateRequest(BaseModel):
         # and model_fields_set contains the field
         if self.parent_folder_id is None and "parent_folder_id" in self.model_fields_set:
             _dict['parent_folder_id'] = None
+
+        # set to None if page_list (nullable) is None
+        # and model_fields_set contains the field
+        if self.page_list is None and "page_list" in self.model_fields_set:
+            _dict['page_list'] = None
 
         # set to None if encrypt_pdfs_password (nullable) is None
         # and model_fields_set contains the field
@@ -293,6 +306,7 @@ class UpdateTemplateRequest(BaseModel):
             "output_format": obj.get("output_format"),
             "parent_folder_id": obj.get("parent_folder_id"),
             "locked": obj.get("locked"),
+            "page_list": TemplatePageListInput.from_dict(obj["page_list"]) if obj.get("page_list") is not None else None,
             "add_signature_request_submission_id_footers": obj.get("add_signature_request_submission_id_footers"),
             "ai_field_naming_language": obj.get("ai_field_naming_language"),
             "allow_additional_properties": obj.get("allow_additional_properties"),
@@ -340,6 +354,8 @@ class UpdateTemplateRequest(BaseModel):
             "footer_html": obj.get("footer_html"),
             "html_engine_options": HtmlEngineOptionsInput.from_dict(obj["html_engine_options"]) if obj.get("html_engine_options") is not None else None,
             "html_escape_data": obj.get("html_escape_data"),
+            "markdown": obj.get("markdown"),
+            "html_engine": obj.get("html_engine"),
             "layout": obj.get("layout"),
             "override_account_expiry": obj.get("override_account_expiry"),
             "sync_fields": obj.get("sync_fields")

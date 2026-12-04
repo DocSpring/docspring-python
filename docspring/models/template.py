@@ -34,6 +34,8 @@ from docspring.models.template_document import TemplateDocument
 from docspring.models.template_field_dependency import TemplateFieldDependency
 from docspring.models.template_form_mode import TemplateFormMode
 from docspring.models.template_form_section import TemplateFormSection
+from docspring.models.template_html_engine import TemplateHTMLEngine
+from docspring.models.template_page_list import TemplatePageList
 from docspring.models.template_signer_role import TemplateSignerRole
 from docspring.models.template_type import TemplateType
 from docspring.models.template_version import TemplateVersion
@@ -60,6 +62,7 @@ class Template(BaseModel):
     last_changed_at: Optional[datetime] = Field(description="When the draft was last changed.")
     created_at: datetime = Field(description="When the template was created.")
     updated_at: datetime = Field(description="When the template was last updated.")
+    page_list: Optional[TemplatePageList] = Field(description="A PDF template's pages in the order its generated PDFs have them, when they've been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF's pages in order, and for other templates. Setting it to null puts the PDF's pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page's fields are kept, and left out of the template's fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of `pages`), but not removed from `blank_pages`.")
     version: Optional[StrictStr] = Field(description="The published version this is, such as `1.2.0`. Null for the draft.")
     add_signature_request_submission_id_footers: StrictBool = Field(description="Print the submission ID in the footer of each page of PDFs signed through signature requests.")
     ai_field_naming_language: Optional[AiFieldNamingLanguage] = Field(description="The language AI field setup names fields in: `auto` uses the form's language when it's written in the Latin alphabet without accents, and English otherwise; `english` always uses English; `form_language` uses the form's language and script. New templates take it from your account's template settings. Null for HTML templates.")
@@ -108,13 +111,15 @@ class Template(BaseModel):
     header_html: Optional[StrictStr] = Field(description="The HTML printed at the top of each page of an HTML template.")
     footer_html: Optional[StrictStr] = Field(description="The HTML printed at the bottom of each page of an HTML template.")
     html_engine_options: Optional[HtmlEngineOptions] = Field(description="How an HTML template's PDFs are printed. Null for other templates. Setting it replaces the whole object: options left out use their defaults.")
-    html_escape_data: Optional[StrictBool] = Field(description="Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.")
+    html_escape_data: Optional[StrictBool] = Field(description="Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.")
+    markdown: Optional[StrictBool] = Field(description="Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates.")
+    html_engine: Optional[TemplateHTMLEngine] = Field(description="What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates.")
     layout: Optional[Dict[str, Any]] = Field(description="A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.")
     embed_edit_token: Optional[StrictStr] = Field(description="The token that opens the template in the embedded template editor.")
     versions: List[TemplateVersion] = Field(description="The template's published versions, newest first (up to 100).")
     override_account_expiry: StrictBool = Field(description="Whether the template's own expiry (`expire_submissions`, `expire_after` and `expiration_interval`) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account's expiry settings do. Turning `expire_submissions` on also turns this on, unless the same request sets it, and so does creating a template with `expire_submissions` on or off.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "template_type", "output_format", "ready", "document", "parent_folder_id", "path", "latest_version", "version_published_at", "locked", "last_changed_at", "created_at", "updated_at", "version", "add_signature_request_submission_id_footers", "ai_field_naming_language", "allow_additional_properties", "allow_skipping_optional_fields", "continue_before_optional_fields", "default_form_mode", "editable_submissions", "embed_domains", "embed_edit_allow_settings", "embed_edit_allow_versioning", "embed_edit_allow_document_replacement", "encrypt_pdfs", "has_encrypt_pdfs_password", "expire_submissions", "expire_after", "expiration_interval", "merge_audit_trail_pdf", "parse_dates_using_template_date_format", "public_submissions", "public_web_form", "redirect_url", "signature_request_email_attachments", "signature_request_from_address", "signature_request_include_signing_token", "signature_request_from_name", "signature_request_notification_emails", "signature_request_reply_to", "signature_request_signing_url", "success_title", "success_message", "show_fill_again_button", "form_sections_in_order", "has_slack_webhook_url", "last_changed_by", "defaults", "field_dependencies", "field_groups", "form_sections", "signer_roles", "signature_request_cc", "predefined_fields", "predefined_fields_sample_data", "html", "scss", "header_html", "footer_html", "html_engine_options", "html_escape_data", "layout", "embed_edit_token", "versions", "override_account_expiry"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "template_type", "output_format", "ready", "document", "parent_folder_id", "path", "latest_version", "version_published_at", "locked", "last_changed_at", "created_at", "updated_at", "page_list", "version", "add_signature_request_submission_id_footers", "ai_field_naming_language", "allow_additional_properties", "allow_skipping_optional_fields", "continue_before_optional_fields", "default_form_mode", "editable_submissions", "embed_domains", "embed_edit_allow_settings", "embed_edit_allow_versioning", "embed_edit_allow_document_replacement", "encrypt_pdfs", "has_encrypt_pdfs_password", "expire_submissions", "expire_after", "expiration_interval", "merge_audit_trail_pdf", "parse_dates_using_template_date_format", "public_submissions", "public_web_form", "redirect_url", "signature_request_email_attachments", "signature_request_from_address", "signature_request_include_signing_token", "signature_request_from_name", "signature_request_notification_emails", "signature_request_reply_to", "signature_request_signing_url", "success_title", "success_message", "show_fill_again_button", "form_sections_in_order", "has_slack_webhook_url", "last_changed_by", "defaults", "field_dependencies", "field_groups", "form_sections", "signer_roles", "signature_request_cc", "predefined_fields", "predefined_fields_sample_data", "html", "scss", "header_html", "footer_html", "html_engine_options", "html_escape_data", "markdown", "html_engine", "layout", "embed_edit_token", "versions", "override_account_expiry"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -160,6 +165,9 @@ class Template(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of document
         if self.document:
             _dict['document'] = self.document.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of page_list
+        if self.page_list:
+            _dict['page_list'] = self.page_list.to_dict()
         # override the default output from pydantic by calling `to_dict()` of last_changed_by
         if self.last_changed_by:
             _dict['last_changed_by'] = self.last_changed_by.to_dict()
@@ -244,6 +252,11 @@ class Template(BaseModel):
         # and model_fields_set contains the field
         if self.last_changed_at is None and "last_changed_at" in self.model_fields_set:
             _dict['last_changed_at'] = None
+
+        # set to None if page_list (nullable) is None
+        # and model_fields_set contains the field
+        if self.page_list is None and "page_list" in self.model_fields_set:
+            _dict['page_list'] = None
 
         # set to None if version (nullable) is None
         # and model_fields_set contains the field
@@ -335,6 +348,16 @@ class Template(BaseModel):
         if self.html_escape_data is None and "html_escape_data" in self.model_fields_set:
             _dict['html_escape_data'] = None
 
+        # set to None if markdown (nullable) is None
+        # and model_fields_set contains the field
+        if self.markdown is None and "markdown" in self.model_fields_set:
+            _dict['markdown'] = None
+
+        # set to None if html_engine (nullable) is None
+        # and model_fields_set contains the field
+        if self.html_engine is None and "html_engine" in self.model_fields_set:
+            _dict['html_engine'] = None
+
         # set to None if layout (nullable) is None
         # and model_fields_set contains the field
         if self.layout is None and "layout" in self.model_fields_set:
@@ -372,6 +395,7 @@ class Template(BaseModel):
             "last_changed_at": obj.get("last_changed_at"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),
+            "page_list": TemplatePageList.from_dict(obj["page_list"]) if obj.get("page_list") is not None else None,
             "version": obj.get("version"),
             "add_signature_request_submission_id_footers": obj.get("add_signature_request_submission_id_footers"),
             "ai_field_naming_language": obj.get("ai_field_naming_language"),
@@ -421,6 +445,8 @@ class Template(BaseModel):
             "footer_html": obj.get("footer_html"),
             "html_engine_options": HtmlEngineOptions.from_dict(obj["html_engine_options"]) if obj.get("html_engine_options") is not None else None,
             "html_escape_data": obj.get("html_escape_data"),
+            "markdown": obj.get("markdown"),
+            "html_engine": obj.get("html_engine"),
             "layout": obj.get("layout"),
             "embed_edit_token": obj.get("embed_edit_token"),
             "versions": [TemplateVersion.from_dict(_item) for _item in obj["versions"]] if obj.get("versions") is not None else None,

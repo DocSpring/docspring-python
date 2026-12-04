@@ -1,0 +1,13 @@
+# ImageFormat
+
+An image file format.
+
+## Enum
+
+* `PNG` (value: `'png'`)
+
+* `JPG` (value: `'jpg'`)
+
+[[Back to Model list]](../README.md#methods) [[Back to API list]](../README.md#methods) [[Back to README]](../README.md)
+
+

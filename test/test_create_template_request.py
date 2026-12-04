@@ -153,6 +153,8 @@ class TestCreateTemplateRequest(unittest.TestCase):
                     margin_left = '', 
                     margin_right = '', ),
                 html_escape_data = True,
+                markdown = True,
+                html_engine = 'standard',
                 layout = { },
                 override_account_expiry = True,
                 sync_fields = True,

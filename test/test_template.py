@@ -61,6 +61,7 @@ class TestTemplate(unittest.TestCase):
                             fields = null, 
                             ai_naming = null, 
                             ai_error = null, 
+                            ai_daily_pool = True, 
                             detected_boxes = [
                                 [
                                     1.337
@@ -78,6 +79,16 @@ class TestTemplate(unittest.TestCase):
                 last_changed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                page_list = docspring.models.template_page_list.TemplatePageList(
+                    source_pages = 56, 
+                    pages = [
+                        56
+                        ], 
+                    blank_pages = [
+                        docspring.models.template_blank_page.TemplateBlankPage(
+                            width = 1.337, 
+                            height = 1.337, )
+                        ], ),
                 version = '',
                 add_signature_request_submission_id_footers = True,
                 ai_field_naming_language = 'auto',
@@ -168,6 +179,8 @@ class TestTemplate(unittest.TestCase):
                     margin_left = '', 
                     margin_right = '', ),
                 html_escape_data = True,
+                markdown = True,
+                html_engine = 'standard',
                 layout = { },
                 embed_edit_token = '',
                 versions = [
@@ -202,6 +215,7 @@ class TestTemplate(unittest.TestCase):
                             fields = null, 
                             ai_naming = null, 
                             ai_error = null, 
+                            ai_daily_pool = True, 
                             detected_boxes = [
                                 [
                                     1.337
@@ -219,6 +233,16 @@ class TestTemplate(unittest.TestCase):
                 last_changed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                page_list = docspring.models.template_page_list.TemplatePageList(
+                    source_pages = 56, 
+                    pages = [
+                        56
+                        ], 
+                    blank_pages = [
+                        docspring.models.template_blank_page.TemplateBlankPage(
+                            width = 1.337, 
+                            height = 1.337, )
+                        ], ),
                 version = '',
                 add_signature_request_submission_id_footers = True,
                 ai_field_naming_language = 'auto',
@@ -309,6 +333,8 @@ class TestTemplate(unittest.TestCase):
                     margin_left = '', 
                     margin_right = '', ),
                 html_escape_data = True,
+                markdown = True,
+                html_engine = 'standard',
                 layout = { },
                 embed_edit_token = '',
                 versions = [

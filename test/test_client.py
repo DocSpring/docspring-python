@@ -27,6 +27,13 @@ class TestClient(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_add_page_numbers(self) -> None:
+        """Test case for add_page_numbers
+
+        Add page numbers
+        """
+        pass
+
     def test_add_template_fields(self) -> None:
         """Test case for add_template_fields
 
@@ -38,6 +45,13 @@ class TestClient(unittest.TestCase):
         """Test case for ask_support_help
 
         Ask for help
+        """
+        pass
+
+    def test_compress_pdf(self) -> None:
+        """Test case for compress_pdf
+
+        Compress a PDF
         """
         pass
 
@@ -139,6 +153,13 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_decrypt_pdf(self) -> None:
+        """Test case for decrypt_pdf
+
+        Decrypt a PDF
+        """
+        pass
+
     def test_delete_account_email_action(self) -> None:
         """Test case for delete_account_email_action
 
@@ -181,6 +202,13 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_delete_job(self) -> None:
+        """Test case for delete_job
+
+        Delete a job
+        """
+        pass
+
     def test_delete_template(self) -> None:
         """Test case for delete_template
 
@@ -195,6 +223,13 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_encrypt_pdf(self) -> None:
+        """Test case for encrypt_pdf
+
+        Encrypt a PDF
+        """
+        pass
+
     def test_expire_combined_pdf(self) -> None:
         """Test case for expire_combined_pdf
 
@@ -206,6 +241,20 @@ class TestClient(unittest.TestCase):
         """Test case for expire_submission
 
         Expire a submission
+        """
+        pass
+
+    def test_extract_pages(self) -> None:
+        """Test case for extract_pages
+
+        Extract pages from a PDF
+        """
+        pass
+
+    def test_flatten_pdf(self) -> None:
+        """Test case for flatten_pdf
+
+        Flatten a PDF
         """
         pass
 
@@ -262,6 +311,13 @@ class TestClient(unittest.TestCase):
         """Test case for get_folder
 
         Get a folder
+        """
+        pass
+
+    def test_get_job(self) -> None:
+        """Test case for get_job
+
+        Get a job
         """
         pass
 
@@ -356,6 +412,20 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_html_to_pdf(self) -> None:
+        """Test case for html_to_pdf
+
+        Convert HTML to a PDF
+        """
+        pass
+
+    def test_images_to_pdf(self) -> None:
+        """Test case for images_to_pdf
+
+        Convert images to a PDF
+        """
+        pass
+
     def test_list_account_email_actions(self) -> None:
         """Test case for list_account_email_actions
 
@@ -395,6 +465,13 @@ class TestClient(unittest.TestCase):
         """Test case for list_folders
 
         List folders
+        """
+        pass
+
+    def test_list_jobs(self) -> None:
+        """Test case for list_jobs
+
+        List jobs
         """
         pass
 
@@ -440,6 +517,13 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_markdown_to_pdf(self) -> None:
+        """Test case for markdown_to_pdf
+
+        Convert Markdown to a PDF
+        """
+        pass
+
     def test_move_folder(self) -> None:
         """Test case for move_folder
 
@@ -458,6 +542,20 @@ class TestClient(unittest.TestCase):
         """Test case for open_support_ticket
 
         Open a support ticket
+        """
+        pass
+
+    def test_pdf_to_images(self) -> None:
+        """Test case for pdf_to_images
+
+        Render PDF pages as images
+        """
+        pass
+
+    def test_pdf_to_text(self) -> None:
+        """Test case for pdf_to_text
+
+        Extract text from a PDF
         """
         pass
 
@@ -503,6 +601,13 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_rotate_pages(self) -> None:
+        """Test case for rotate_pages
+
+        Rotate pages
+        """
+        pass
+
     def test_send_account_email_action_test_email(self) -> None:
         """Test case for send_account_email_action_test_email
 
@@ -521,6 +626,13 @@ class TestClient(unittest.TestCase):
         """Test case for send_support_feedback
 
         Send feedback
+        """
+        pass
+
+    def test_split_pdf(self) -> None:
+        """Test case for split_pdf
+
+        Split a PDF
         """
         pass
 
@@ -612,6 +724,13 @@ class TestClient(unittest.TestCase):
         """Test case for verify_email_domain
 
         Verify an email domain
+        """
+        pass
+
+    def test_watermark_pdf(self) -> None:
+        """Test case for watermark_pdf
+
+        Watermark a PDF
         """
         pass
 

@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "4.7.0"
+__version__ = "4.8.0"
 
 # Define package exports
 __all__ = [
@@ -30,21 +30,25 @@ __all__ = [
     "ApiAttributeError",
     "ApiException",
     "verify_webhook_signature",
+    "AddPageNumbersRequest",
     "AddTemplateFieldsRequest",
     "AiFieldNamingLanguage",
     "AskSupportHelpRequest",
     "AuthenticationCheck",
     "BarcodeSymbology",
+    "Base64JobSource",
     "CheckCharacter",
     "CombinedFieldType",
     "CombinedPdf",
     "CombinedPdfFiles",
+    "CombinedPdfJobSource",
     "CombinedPdfList",
     "CombinedPdfSource",
     "CombinedPdfSourceInput",
     "CombinedPdfSourcePdf",
     "CombinedPdfSourceType",
     "CombinedPdfState",
+    "CompressPdfRequest",
     "CopyTemplateRequest",
     "CreateAccountEmailActionRequest",
     "CreateCombinedPdfRequest",
@@ -60,8 +64,10 @@ __all__ = [
     "CreateTemplateRequest",
     "CreateWebhookRequest",
     "CustomFile",
+    "CustomFileJobSource",
     "CustomFileList",
     "CustomFileSourcePdf",
+    "DecryptPdfRequest",
     "DnsRecordType",
     "EmailAction",
     "EmailActionConditions",
@@ -79,11 +85,13 @@ __all__ = [
     "EmailDomainList",
     "EmailDomainRecordState",
     "EmailDomainState",
+    "EncryptPdfRequest",
     "ErrorCode",
     "ErrorDetail",
     "ErrorInfo",
     "ErrorResponse",
     "ExpirationInterval",
+    "ExtractPagesRequest",
     "FieldComparisonCondition",
     "FieldComparisonOperator",
     "FieldDependency",
@@ -105,16 +113,35 @@ __all__ = [
     "FieldSetupNaming",
     "FieldSetupSource",
     "FieldType",
+    "FlattenPdfRequest",
     "Folder",
     "FolderList",
     "GenerateFilesFormat",
     "GenerateSubmissionFilesRequest",
     "GeneratedFile",
     "GeneratedFileState",
+    "HTMLToPdfRequest",
     "HtmlEngineOptions",
     "HtmlEngineOptionsInput",
+    "ImageFormat",
     "ImageGravity",
     "ImageScaleType",
+    "ImagesToPdfRequest",
+    "Job",
+    "JobFile",
+    "JobFileJobSource",
+    "JobHtmlEngine",
+    "JobList",
+    "JobOperation",
+    "JobOperationFilter",
+    "JobOptions",
+    "JobPageMargin",
+    "JobPageSize",
+    "JobSource",
+    "JobSourceInput",
+    "JobSourceType",
+    "JobState",
+    "MarkdownToPdfRequest",
     "ModelCodeLanguage",
     "ModelField",
     "MoveFolderRequest",
@@ -123,9 +150,15 @@ __all__ = [
     "NumberPart",
     "OpenSupportTicketRequest",
     "OutputFormat",
+    "PDFToImagesRequest",
+    "PDFToTextRequest",
     "PageFormat",
     "PageImage",
     "PageImages",
+    "PageNumberPosition",
+    "PageSize",
+    "PdfPermissions",
+    "PdfPermissionsInput",
     "PredefinedField",
     "PredefinedFieldInput",
     "PublishTemplateVersionRequest",
@@ -134,6 +167,7 @@ __all__ = [
     "ReorderTemplateFieldsRequest",
     "ReplyToSupportTicketRequest",
     "RestoreTemplateVersionRequest",
+    "RotatePagesRequest",
     "SendAccountEmailActionTestEmailRequest",
     "SendSupportFeedbackRequest",
     "ShapeType",
@@ -151,6 +185,7 @@ __all__ = [
     "SignatureRequestToken",
     "SignatureRequestTokenType",
     "SigningOrder",
+    "SplitPdfRequest",
     "StringConditionType",
     "Submission",
     "SubmissionAction",
@@ -160,6 +195,7 @@ __all__ = [
     "SubmissionBatchState",
     "SubmissionFiles",
     "SubmissionInput",
+    "SubmissionJobSource",
     "SubmissionList",
     "SubmissionSource",
     "SubmissionSourcePdf",
@@ -191,6 +227,8 @@ __all__ = [
     "Template",
     "TemplateActor",
     "TemplateActorType",
+    "TemplateBlankPage",
+    "TemplateBlankPageInput",
     "TemplateDefaults",
     "TemplateDefaultsInput",
     "TemplateDiff",
@@ -213,12 +251,15 @@ __all__ = [
     "TemplateFormMode",
     "TemplateFormSection",
     "TemplateFormSectionInput",
+    "TemplateHTMLEngine",
     "TemplateModelCode",
     "TemplatePageAiError",
     "TemplatePageAiNamingStatus",
     "TemplatePageFieldsStatus",
     "TemplatePageImageStatus",
     "TemplatePageImages",
+    "TemplatePageList",
+    "TemplatePageListInput",
     "TemplatePageProcessingStatus",
     "TemplatePreview",
     "TemplatePreviewState",
@@ -242,10 +283,14 @@ __all__ = [
     "UpdateTemplateFieldsRequest",
     "UpdateTemplateRequest",
     "UpdateWebhookRequest",
+    "UploadJobSource",
     "UploadMethod",
     "UploadPresign",
+    "UrlJobSource",
     "UrlSourcePdf",
     "ValidateSubmissionRequest",
+    "WatermarkLayer",
+    "WatermarkPdfRequest",
     "Webhook",
     "WebhookEventType",
     "WebhookList",
@@ -269,21 +314,25 @@ from docspring.exceptions import RequestValidationError as RequestValidationErro
 from docspring.webhook_signature import verify_webhook_signature as verify_webhook_signature
 
 # import models into sdk package
+from docspring.models.add_page_numbers_request import AddPageNumbersRequest as AddPageNumbersRequest
 from docspring.models.add_template_fields_request import AddTemplateFieldsRequest as AddTemplateFieldsRequest
 from docspring.models.ai_field_naming_language import AiFieldNamingLanguage as AiFieldNamingLanguage
 from docspring.models.ask_support_help_request import AskSupportHelpRequest as AskSupportHelpRequest
 from docspring.models.authentication_check import AuthenticationCheck as AuthenticationCheck
 from docspring.models.barcode_symbology import BarcodeSymbology as BarcodeSymbology
+from docspring.models.base64_job_source import Base64JobSource as Base64JobSource
 from docspring.models.check_character import CheckCharacter as CheckCharacter
 from docspring.models.combined_field_type import CombinedFieldType as CombinedFieldType
 from docspring.models.combined_pdf import CombinedPdf as CombinedPdf
 from docspring.models.combined_pdf_files import CombinedPdfFiles as CombinedPdfFiles
+from docspring.models.combined_pdf_job_source import CombinedPdfJobSource as CombinedPdfJobSource
 from docspring.models.combined_pdf_list import CombinedPdfList as CombinedPdfList
 from docspring.models.combined_pdf_source import CombinedPdfSource as CombinedPdfSource
 from docspring.models.combined_pdf_source_input import CombinedPdfSourceInput as CombinedPdfSourceInput
 from docspring.models.combined_pdf_source_pdf import CombinedPdfSourcePdf as CombinedPdfSourcePdf
 from docspring.models.combined_pdf_source_type import CombinedPdfSourceType as CombinedPdfSourceType
 from docspring.models.combined_pdf_state import CombinedPdfState as CombinedPdfState
+from docspring.models.compress_pdf_request import CompressPdfRequest as CompressPdfRequest
 from docspring.models.copy_template_request import CopyTemplateRequest as CopyTemplateRequest
 from docspring.models.create_account_email_action_request import CreateAccountEmailActionRequest as CreateAccountEmailActionRequest
 from docspring.models.create_combined_pdf_request import CreateCombinedPdfRequest as CreateCombinedPdfRequest
@@ -299,8 +348,10 @@ from docspring.models.create_template_preview_request import CreateTemplatePrevi
 from docspring.models.create_template_request import CreateTemplateRequest as CreateTemplateRequest
 from docspring.models.create_webhook_request import CreateWebhookRequest as CreateWebhookRequest
 from docspring.models.custom_file import CustomFile as CustomFile
+from docspring.models.custom_file_job_source import CustomFileJobSource as CustomFileJobSource
 from docspring.models.custom_file_list import CustomFileList as CustomFileList
 from docspring.models.custom_file_source_pdf import CustomFileSourcePdf as CustomFileSourcePdf
+from docspring.models.decrypt_pdf_request import DecryptPdfRequest as DecryptPdfRequest
 from docspring.models.dns_record_type import DnsRecordType as DnsRecordType
 from docspring.models.email_action import EmailAction as EmailAction
 from docspring.models.email_action_conditions import EmailActionConditions as EmailActionConditions
@@ -318,11 +369,13 @@ from docspring.models.email_domain_dns_record_purpose import EmailDomainDnsRecor
 from docspring.models.email_domain_list import EmailDomainList as EmailDomainList
 from docspring.models.email_domain_record_state import EmailDomainRecordState as EmailDomainRecordState
 from docspring.models.email_domain_state import EmailDomainState as EmailDomainState
+from docspring.models.encrypt_pdf_request import EncryptPdfRequest as EncryptPdfRequest
 from docspring.models.error_code import ErrorCode as ErrorCode
 from docspring.models.error_detail import ErrorDetail as ErrorDetail
 from docspring.models.error_info import ErrorInfo as ErrorInfo
 from docspring.models.error_response import ErrorResponse as ErrorResponse
 from docspring.models.expiration_interval import ExpirationInterval as ExpirationInterval
+from docspring.models.extract_pages_request import ExtractPagesRequest as ExtractPagesRequest
 from docspring.models.field_comparison_condition import FieldComparisonCondition as FieldComparisonCondition
 from docspring.models.field_comparison_operator import FieldComparisonOperator as FieldComparisonOperator
 from docspring.models.field_dependency import FieldDependency as FieldDependency
@@ -344,16 +397,35 @@ from docspring.models.field_setup_logic import FieldSetupLogic as FieldSetupLogi
 from docspring.models.field_setup_naming import FieldSetupNaming as FieldSetupNaming
 from docspring.models.field_setup_source import FieldSetupSource as FieldSetupSource
 from docspring.models.field_type import FieldType as FieldType
+from docspring.models.flatten_pdf_request import FlattenPdfRequest as FlattenPdfRequest
 from docspring.models.folder import Folder as Folder
 from docspring.models.folder_list import FolderList as FolderList
 from docspring.models.generate_files_format import GenerateFilesFormat as GenerateFilesFormat
 from docspring.models.generate_submission_files_request import GenerateSubmissionFilesRequest as GenerateSubmissionFilesRequest
 from docspring.models.generated_file import GeneratedFile as GeneratedFile
 from docspring.models.generated_file_state import GeneratedFileState as GeneratedFileState
+from docspring.models.htmlto_pdf_request import HTMLToPdfRequest as HTMLToPdfRequest
 from docspring.models.html_engine_options import HtmlEngineOptions as HtmlEngineOptions
 from docspring.models.html_engine_options_input import HtmlEngineOptionsInput as HtmlEngineOptionsInput
+from docspring.models.image_format import ImageFormat as ImageFormat
 from docspring.models.image_gravity import ImageGravity as ImageGravity
 from docspring.models.image_scale_type import ImageScaleType as ImageScaleType
+from docspring.models.images_to_pdf_request import ImagesToPdfRequest as ImagesToPdfRequest
+from docspring.models.job import Job as Job
+from docspring.models.job_file import JobFile as JobFile
+from docspring.models.job_file_job_source import JobFileJobSource as JobFileJobSource
+from docspring.models.job_html_engine import JobHtmlEngine as JobHtmlEngine
+from docspring.models.job_list import JobList as JobList
+from docspring.models.job_operation import JobOperation as JobOperation
+from docspring.models.job_operation_filter import JobOperationFilter as JobOperationFilter
+from docspring.models.job_options import JobOptions as JobOptions
+from docspring.models.job_page_margin import JobPageMargin as JobPageMargin
+from docspring.models.job_page_size import JobPageSize as JobPageSize
+from docspring.models.job_source import JobSource as JobSource
+from docspring.models.job_source_input import JobSourceInput as JobSourceInput
+from docspring.models.job_source_type import JobSourceType as JobSourceType
+from docspring.models.job_state import JobState as JobState
+from docspring.models.markdown_to_pdf_request import MarkdownToPdfRequest as MarkdownToPdfRequest
 from docspring.models.model_code_language import ModelCodeLanguage as ModelCodeLanguage
 from docspring.models.model_field import ModelField as ModelField
 from docspring.models.move_folder_request import MoveFolderRequest as MoveFolderRequest
@@ -362,9 +434,15 @@ from docspring.models.number_condition_type import NumberConditionType as Number
 from docspring.models.number_part import NumberPart as NumberPart
 from docspring.models.open_support_ticket_request import OpenSupportTicketRequest as OpenSupportTicketRequest
 from docspring.models.output_format import OutputFormat as OutputFormat
+from docspring.models.pdfto_images_request import PDFToImagesRequest as PDFToImagesRequest
+from docspring.models.pdfto_text_request import PDFToTextRequest as PDFToTextRequest
 from docspring.models.page_format import PageFormat as PageFormat
 from docspring.models.page_image import PageImage as PageImage
 from docspring.models.page_images import PageImages as PageImages
+from docspring.models.page_number_position import PageNumberPosition as PageNumberPosition
+from docspring.models.page_size import PageSize as PageSize
+from docspring.models.pdf_permissions import PdfPermissions as PdfPermissions
+from docspring.models.pdf_permissions_input import PdfPermissionsInput as PdfPermissionsInput
 from docspring.models.predefined_field import PredefinedField as PredefinedField
 from docspring.models.predefined_field_input import PredefinedFieldInput as PredefinedFieldInput
 from docspring.models.publish_template_version_request import PublishTemplateVersionRequest as PublishTemplateVersionRequest
@@ -373,6 +451,7 @@ from docspring.models.rename_folder_request import RenameFolderRequest as Rename
 from docspring.models.reorder_template_fields_request import ReorderTemplateFieldsRequest as ReorderTemplateFieldsRequest
 from docspring.models.reply_to_support_ticket_request import ReplyToSupportTicketRequest as ReplyToSupportTicketRequest
 from docspring.models.restore_template_version_request import RestoreTemplateVersionRequest as RestoreTemplateVersionRequest
+from docspring.models.rotate_pages_request import RotatePagesRequest as RotatePagesRequest
 from docspring.models.send_account_email_action_test_email_request import SendAccountEmailActionTestEmailRequest as SendAccountEmailActionTestEmailRequest
 from docspring.models.send_support_feedback_request import SendSupportFeedbackRequest as SendSupportFeedbackRequest
 from docspring.models.shape_type import ShapeType as ShapeType
@@ -390,6 +469,7 @@ from docspring.models.signature_request_state import SignatureRequestState as Si
 from docspring.models.signature_request_token import SignatureRequestToken as SignatureRequestToken
 from docspring.models.signature_request_token_type import SignatureRequestTokenType as SignatureRequestTokenType
 from docspring.models.signing_order import SigningOrder as SigningOrder
+from docspring.models.split_pdf_request import SplitPdfRequest as SplitPdfRequest
 from docspring.models.string_condition_type import StringConditionType as StringConditionType
 from docspring.models.submission import Submission as Submission
 from docspring.models.submission_action import SubmissionAction as SubmissionAction
@@ -399,6 +479,7 @@ from docspring.models.submission_batch import SubmissionBatch as SubmissionBatch
 from docspring.models.submission_batch_state import SubmissionBatchState as SubmissionBatchState
 from docspring.models.submission_files import SubmissionFiles as SubmissionFiles
 from docspring.models.submission_input import SubmissionInput as SubmissionInput
+from docspring.models.submission_job_source import SubmissionJobSource as SubmissionJobSource
 from docspring.models.submission_list import SubmissionList as SubmissionList
 from docspring.models.submission_source import SubmissionSource as SubmissionSource
 from docspring.models.submission_source_pdf import SubmissionSourcePdf as SubmissionSourcePdf
@@ -430,6 +511,8 @@ from docspring.models.support_ticket_watch import SupportTicketWatch as SupportT
 from docspring.models.template import Template as Template
 from docspring.models.template_actor import TemplateActor as TemplateActor
 from docspring.models.template_actor_type import TemplateActorType as TemplateActorType
+from docspring.models.template_blank_page import TemplateBlankPage as TemplateBlankPage
+from docspring.models.template_blank_page_input import TemplateBlankPageInput as TemplateBlankPageInput
 from docspring.models.template_defaults import TemplateDefaults as TemplateDefaults
 from docspring.models.template_defaults_input import TemplateDefaultsInput as TemplateDefaultsInput
 from docspring.models.template_diff import TemplateDiff as TemplateDiff
@@ -452,12 +535,15 @@ from docspring.models.template_fields import TemplateFields as TemplateFields
 from docspring.models.template_form_mode import TemplateFormMode as TemplateFormMode
 from docspring.models.template_form_section import TemplateFormSection as TemplateFormSection
 from docspring.models.template_form_section_input import TemplateFormSectionInput as TemplateFormSectionInput
+from docspring.models.template_html_engine import TemplateHTMLEngine as TemplateHTMLEngine
 from docspring.models.template_model_code import TemplateModelCode as TemplateModelCode
 from docspring.models.template_page_ai_error import TemplatePageAiError as TemplatePageAiError
 from docspring.models.template_page_ai_naming_status import TemplatePageAiNamingStatus as TemplatePageAiNamingStatus
 from docspring.models.template_page_fields_status import TemplatePageFieldsStatus as TemplatePageFieldsStatus
 from docspring.models.template_page_image_status import TemplatePageImageStatus as TemplatePageImageStatus
 from docspring.models.template_page_images import TemplatePageImages as TemplatePageImages
+from docspring.models.template_page_list import TemplatePageList as TemplatePageList
+from docspring.models.template_page_list_input import TemplatePageListInput as TemplatePageListInput
 from docspring.models.template_page_processing_status import TemplatePageProcessingStatus as TemplatePageProcessingStatus
 from docspring.models.template_preview import TemplatePreview as TemplatePreview
 from docspring.models.template_preview_state import TemplatePreviewState as TemplatePreviewState
@@ -481,10 +567,14 @@ from docspring.models.update_template_document_request import UpdateTemplateDocu
 from docspring.models.update_template_fields_request import UpdateTemplateFieldsRequest as UpdateTemplateFieldsRequest
 from docspring.models.update_template_request import UpdateTemplateRequest as UpdateTemplateRequest
 from docspring.models.update_webhook_request import UpdateWebhookRequest as UpdateWebhookRequest
+from docspring.models.upload_job_source import UploadJobSource as UploadJobSource
 from docspring.models.upload_method import UploadMethod as UploadMethod
 from docspring.models.upload_presign import UploadPresign as UploadPresign
+from docspring.models.url_job_source import UrlJobSource as UrlJobSource
 from docspring.models.url_source_pdf import UrlSourcePdf as UrlSourcePdf
 from docspring.models.validate_submission_request import ValidateSubmissionRequest as ValidateSubmissionRequest
+from docspring.models.watermark_layer import WatermarkLayer as WatermarkLayer
+from docspring.models.watermark_pdf_request import WatermarkPdfRequest as WatermarkPdfRequest
 from docspring.models.webhook import Webhook as Webhook
 from docspring.models.webhook_event_type import WebhookEventType as WebhookEventType
 from docspring.models.webhook_list import WebhookList as WebhookList

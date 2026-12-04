@@ -54,6 +54,7 @@ class TestTemplateDocument(unittest.TestCase):
                         fields = null, 
                         ai_naming = null, 
                         ai_error = null, 
+                        ai_daily_pool = True, 
                         detected_boxes = [
                             [
                                 1.337
@@ -84,6 +85,7 @@ class TestTemplateDocument(unittest.TestCase):
                         fields = null, 
                         ai_naming = null, 
                         ai_error = null, 
+                        ai_daily_pool = True, 
                         detected_boxes = [
                             [
                                 1.337

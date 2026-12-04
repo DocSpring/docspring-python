@@ -4,8 +4,10 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**add_page_numbers**](Client.md#add_page_numbers) | **POST** /jobs/add_page_numbers | Add page numbers
 [**add_template_fields**](Client.md#add_template_fields) | **POST** /templates/{template_id}/fields | Add fields to a template
 [**ask_support_help**](Client.md#ask_support_help) | **POST** /support/help | Ask for help
+[**compress_pdf**](Client.md#compress_pdf) | **POST** /jobs/compress_pdf | Compress a PDF
 [**copy_template**](Client.md#copy_template) | **POST** /templates/{template_id}/copy | Copy a template
 [**create_account_email_action**](Client.md#create_account_email_action) | **POST** /email_actions | Create an account email action
 [**create_combined_pdf**](Client.md#create_combined_pdf) | **POST** /combined_pdfs | Combine PDFs
@@ -20,16 +22,21 @@ Method | HTTP request | Description
 [**create_template**](Client.md#create_template) | **POST** /templates | Create a template
 [**create_template_preview**](Client.md#create_template_preview) | **POST** /templates/{template_id}/previews | Preview a template with data
 [**create_webhook**](Client.md#create_webhook) | **POST** /webhooks | Create a webhook
+[**decrypt_pdf**](Client.md#decrypt_pdf) | **POST** /jobs/decrypt_pdf | Decrypt a PDF
 [**delete_account_email_action**](Client.md#delete_account_email_action) | **DELETE** /email_actions/{email_action_id} | Delete an account email action
 [**delete_custom_file**](Client.md#delete_custom_file) | **DELETE** /custom_files/{custom_file_id} | Delete a custom file
 [**delete_email_action**](Client.md#delete_email_action) | **DELETE** /templates/{template_id}/email_actions/{email_action_id} | Delete an email action
 [**delete_email_action_customization**](Client.md#delete_email_action_customization) | **DELETE** /templates/{template_id}/email_actions/{email_action_id}/customization | Reset an account email action's customization
 [**delete_email_domain**](Client.md#delete_email_domain) | **DELETE** /email_domains/{email_domain_id} | Remove an email domain
 [**delete_folder**](Client.md#delete_folder) | **DELETE** /folders/{folder_id} | Delete a folder
+[**delete_job**](Client.md#delete_job) | **DELETE** /jobs/{job_id} | Delete a job
 [**delete_template**](Client.md#delete_template) | **DELETE** /templates/{template_id} | Delete a template
 [**delete_webhook**](Client.md#delete_webhook) | **DELETE** /webhooks/{webhook_id} | Delete a webhook
+[**encrypt_pdf**](Client.md#encrypt_pdf) | **POST** /jobs/encrypt_pdf | Encrypt a PDF
 [**expire_combined_pdf**](Client.md#expire_combined_pdf) | **DELETE** /combined_pdfs/{combined_pdf_id} | Expire a combined PDF
 [**expire_submission**](Client.md#expire_submission) | **DELETE** /submissions/{submission_id} | Expire a submission
+[**extract_pages**](Client.md#extract_pages) | **POST** /jobs/extract_pages | Extract pages from a PDF
+[**flatten_pdf**](Client.md#flatten_pdf) | **POST** /jobs/flatten_pdf | Flatten a PDF
 [**generate_submission_files**](Client.md#generate_submission_files) | **POST** /submissions/{submission_id}/generate_files | Generate more files
 [**generate_submission_preview**](Client.md#generate_submission_preview) | **POST** /submissions/{submission_id}/generate_preview | Generate a preview PDF
 [**get_account_email_action**](Client.md#get_account_email_action) | **GET** /email_actions/{email_action_id} | Get an account email action
@@ -38,6 +45,7 @@ Method | HTTP request | Description
 [**get_email_action**](Client.md#get_email_action) | **GET** /templates/{template_id}/email_actions/{email_action_id} | Get an email action
 [**get_email_domain**](Client.md#get_email_domain) | **GET** /email_domains/{email_domain_id} | Get an email domain
 [**get_folder**](Client.md#get_folder) | **GET** /folders/{folder_id} | Get a folder
+[**get_job**](Client.md#get_job) | **GET** /jobs/{job_id} | Get a job
 [**get_presign_url**](Client.md#get_presign_url) | **GET** /uploads/presign | Get a presigned URL to upload a file
 [**get_signature_request**](Client.md#get_signature_request) | **GET** /signature_requests/{signature_request_id} | Get a signature request
 [**get_submission**](Client.md#get_submission) | **GET** /submissions/{submission_id} | Get a submission
@@ -51,30 +59,38 @@ Method | HTTP request | Description
 [**get_template_preview**](Client.md#get_template_preview) | **GET** /templates/{template_id}/previews/{preview_id} | Get a template preview
 [**get_template_schema**](Client.md#get_template_schema) | **GET** /templates/{template_id}/schema | Get the JSON Schema of a template's submission data
 [**get_webhook**](Client.md#get_webhook) | **GET** /webhooks/{webhook_id} | Get a webhook
+[**html_to_pdf**](Client.md#html_to_pdf) | **POST** /jobs/html_to_pdf | Convert HTML to a PDF
+[**images_to_pdf**](Client.md#images_to_pdf) | **POST** /jobs/images_to_pdf | Convert images to a PDF
 [**list_account_email_actions**](Client.md#list_account_email_actions) | **GET** /email_actions | List account email actions
 [**list_combined_pdfs**](Client.md#list_combined_pdfs) | **GET** /combined_pdfs | List combined PDFs
 [**list_custom_files**](Client.md#list_custom_files) | **GET** /custom_files | List custom files
 [**list_email_actions**](Client.md#list_email_actions) | **GET** /templates/{template_id}/email_actions | List email actions
 [**list_email_domains**](Client.md#list_email_domains) | **GET** /email_domains | List email domains
 [**list_folders**](Client.md#list_folders) | **GET** /folders | List folders
+[**list_jobs**](Client.md#list_jobs) | **GET** /jobs | List jobs
 [**list_submissions**](Client.md#list_submissions) | **GET** /submissions | List submissions
 [**list_support_tickets**](Client.md#list_support_tickets) | **GET** /support/tickets | List support tickets
 [**list_template_fields**](Client.md#list_template_fields) | **GET** /templates/{template_id}/fields | List a template's fields
 [**list_template_submissions**](Client.md#list_template_submissions) | **GET** /templates/{template_id}/submissions | List a template's submissions
 [**list_templates**](Client.md#list_templates) | **GET** /templates | List templates
 [**list_webhooks**](Client.md#list_webhooks) | **GET** /webhooks | List webhooks
+[**markdown_to_pdf**](Client.md#markdown_to_pdf) | **POST** /jobs/markdown_to_pdf | Convert Markdown to a PDF
 [**move_folder**](Client.md#move_folder) | **POST** /folders/{folder_id}/move | Move a folder
 [**move_template**](Client.md#move_template) | **POST** /templates/{template_id}/move | Move a template to a folder
 [**open_support_ticket**](Client.md#open_support_ticket) | **POST** /support/tickets | Open a support ticket
+[**pdf_to_images**](Client.md#pdf_to_images) | **POST** /jobs/pdf_to_images | Render PDF pages as images
+[**pdf_to_text**](Client.md#pdf_to_text) | **POST** /jobs/pdf_to_text | Extract text from a PDF
 [**publish_template_version**](Client.md#publish_template_version) | **POST** /templates/{template_id}/publish_version | Publish a template version
 [**remove_template_fields**](Client.md#remove_template_fields) | **POST** /templates/{template_id}/fields/remove | Remove fields from a template
 [**rename_folder**](Client.md#rename_folder) | **POST** /folders/{folder_id}/rename | Rename a folder
 [**reorder_template_fields**](Client.md#reorder_template_fields) | **POST** /templates/{template_id}/fields/reorder | Reorder a template's fields
 [**reply_to_support_ticket**](Client.md#reply_to_support_ticket) | **POST** /support/tickets/{ticket_id}/replies | Reply to a support ticket
 [**restore_template_version**](Client.md#restore_template_version) | **POST** /templates/{template_id}/restore_version | Restore a template version
+[**rotate_pages**](Client.md#rotate_pages) | **POST** /jobs/rotate_pages | Rotate pages
 [**send_account_email_action_test_email**](Client.md#send_account_email_action_test_email) | **POST** /email_actions/{email_action_id}/test_email | Send a test email for an account email action
 [**send_email_action_test_email**](Client.md#send_email_action_test_email) | **POST** /templates/{template_id}/email_actions/{email_action_id}/test_email | Send a test email
 [**send_support_feedback**](Client.md#send_support_feedback) | **POST** /support/feedback | Send feedback
+[**split_pdf**](Client.md#split_pdf) | **POST** /jobs/split_pdf | Split a PDF
 [**test_authentication**](Client.md#test_authentication) | **GET** /authentication | Test authentication
 [**update_account_email_action**](Client.md#update_account_email_action) | **PUT** /email_actions/{email_action_id} | Update an account email action
 [**update_email_action**](Client.md#update_email_action) | **PUT** /templates/{template_id}/email_actions/{email_action_id} | Update an email action
@@ -88,7 +104,103 @@ Method | HTTP request | Description
 [**upload_template_document**](Client.md#upload_template_document) | **PUT** /templates/{template_id}/document/upload | Replace a template's document with an uploaded file
 [**validate_submission**](Client.md#validate_submission) | **POST** /templates/{template_id}/submissions/validate | Check a submission without creating it
 [**verify_email_domain**](Client.md#verify_email_domain) | **POST** /email_domains/{email_domain_id}/verify | Verify an email domain
+[**watermark_pdf**](Client.md#watermark_pdf) | **POST** /jobs/watermark_pdf | Watermark a PDF
 
+
+# **add_page_numbers**
+> Job add_page_numbers(body, wait=wait, idempotency_key=idempotency_key)
+
+Add page numbers
+
+Numbers the pages with a label such as "Page 2 of 9", where you choose.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.add_page_numbers_request import AddPageNumbersRequest
+from docspring.models.job import Job
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"input":{"type":"url","url":"https://example.com/contract.pdf"},"metadata":{"user_id":42},"text":"Page {page} of {total}","position":"bottom_right","pages":"2-z"} # AddPageNumbersRequest | The PDF, and where to put the page numbers.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Add page numbers
+        api_response = api_instance.add_page_numbers(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->add_page_numbers:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->add_page_numbers: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**AddPageNumbersRequest**](AddPageNumbersRequest.md)| The PDF, and where to put the page numbers. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
 # **add_template_fields**
 > TemplateFields add_template_fields(template_id, body, idempotency_key=idempotency_key)
@@ -188,15 +300,17 @@ Name | Type | Description  | Notes
 
 Ask for help
 
-Asks DocSpring's AI help a question, and answers it at once from DocSpring's documentation: how to do
-something, what an error means, whether something is supported. An AI agent calls this first when a request
-fails or it isn't sure how to do what its user asked. It opens no ticket and reaches no person, so there's
-nothing to ask the user first.
+Asks DocSpring's AI help a question: how to do something, what an error means, whether something is
+supported. An AI agent calls this first when a request fails or it isn't sure how to do what its user asked.
+It opens no ticket and reaches no person, so there's nothing to ask the user first.
 
-The answer comes from the documentation and nothing else: it knows nothing about your account, templates or
-documents. When it doesn't solve the problem, send feedback or open a support ticket (`next`).
+It answers from what DocSpring has published: the documentation, this API reference, the changelog, the
+agent skills, and support notes on known limitations and what's planned. It knows nothing about your account,
+templates or documents. When it doesn't solve the problem, send feedback or open a support ticket (`next`).
+For a follow-up, send the questions and answers so far as `conversation`.
 
-It needs no credentials. With them, the question counts against your account's daily limit, which is higher
+Tokens and keys it recognises, and the values of a submission's `data` object, are removed from the question
+before it's stored or answered. It needs no credentials. With them, the question counts against your account's daily limit, which is higher
 than an anonymous caller's, and higher again for accounts on a paid plan. On a sync.api host the response
 waits for the answer; on other hosts it's the pending help request, to get until its `state` isn't `pending`.
 
@@ -278,6 +392,101 @@ Name | Type | Description  | Notes
 **422** | question too short |  -  |
 **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's support_help_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **compress_pdf**
+> Job compress_pdf(body, wait=wait, idempotency_key=idempotency_key)
+
+Compress a PDF
+
+Makes a PDF smaller without losing quality: streams are recompressed and objects packed, and images keep their quality.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.compress_pdf_request import CompressPdfRequest
+from docspring.models.job import Job
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"input":{"type":"url","url":"https://example.com/contract.pdf"},"metadata":{"user_id":42}} # CompressPdfRequest | The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can't be made smaller comes back as it was.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Compress a PDF
+        api_response = api_instance.compress_pdf(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->compress_pdf:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->compress_pdf: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**CompressPdfRequest**](CompressPdfRequest.md)| The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can't be made smaller comes back as it was. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
@@ -1593,6 +1802,101 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
+# **decrypt_pdf**
+> Job decrypt_pdf(body, wait=wait, idempotency_key=idempotency_key)
+
+Decrypt a PDF
+
+Removes the password and permissions from a PDF you have the password for.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.decrypt_pdf_request import DecryptPdfRequest
+from docspring.models.job import Job
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"input":{"type":"url","url":"https://example.com/contract.pdf"},"metadata":{"user_id":42},"password":"open-sesame"} # DecryptPdfRequest | The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Decrypt a PDF
+        api_response = api_instance.decrypt_pdf(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->decrypt_pdf:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->decrypt_pdf: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**DecryptPdfRequest**](DecryptPdfRequest.md)| The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
 # **delete_account_email_action**
 > EmailAction delete_account_email_action(email_action_id, idempotency_key=idempotency_key)
 
@@ -2111,6 +2415,91 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
+# **delete_job**
+> Job delete_job(job_id, idempotency_key=idempotency_key)
+
+Delete a job
+
+Deletes a job's files now, instead of when it expires, and returns the expired job. A job that hasn't finished is cancelled: it fails with an `error_message` saying it was deleted, and isn't charged.
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.job import Job
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    job_id = 'job_1234567890abcdef05' # str | The job's ID.
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Delete a job
+        api_response = api_instance.delete_job(job_id, idempotency_key=idempotency_key)
+        print("The response of Client->delete_job:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->delete_job: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **job_id** | **str**| The job's ID. | 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | job deleted |  -  |
+**403** | test API token |  -  |
+**404** | job not found |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
 # **delete_template**
 > Template delete_template(template_id, version=version, idempotency_key=idempotency_key)
 
@@ -2286,6 +2675,101 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
+# **encrypt_pdf**
+> Job encrypt_pdf(body, wait=wait, idempotency_key=idempotency_key)
+
+Encrypt a PDF
+
+Encrypts a PDF with AES-256: a password to open it, and limits on printing, copying and changes. Passwords are never shown in the job's `options`.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.encrypt_pdf_request import EncryptPdfRequest
+from docspring.models.job import Job
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"input":{"type":"url","url":"https://example.com/contract.pdf"},"metadata":{"user_id":42},"user_password":"open-sesame","permissions":{"print":true,"copy":false,"modify":false,"annotate":true}} # EncryptPdfRequest | The PDF, and the passwords and permissions to encrypt it with (AES-256).
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Encrypt a PDF
+        api_response = api_instance.encrypt_pdf(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->encrypt_pdf:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->encrypt_pdf: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**EncryptPdfRequest**](EncryptPdfRequest.md)| The PDF, and the passwords and permissions to encrypt it with (AES-256). | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
 # **expire_combined_pdf**
 > CombinedPdf expire_combined_pdf(combined_pdf_id, idempotency_key=idempotency_key)
 
@@ -2455,6 +2939,196 @@ Name | Type | Description  | Notes
 **404** | submission not found |  -  |
 **401** | authentication failed |  -  |
 **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **extract_pages**
+> Job extract_pages(body, wait=wait, idempotency_key=idempotency_key)
+
+Extract pages from a PDF
+
+Makes a PDF of the pages you list, in that order. Use it to remove or reorder pages too.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.extract_pages_request import ExtractPagesRequest
+from docspring.models.job import Job
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"input":{"type":"url","url":"https://example.com/contract.pdf"},"metadata":{"user_id":42},"pages":"1-3,5"} # ExtractPagesRequest | The PDF, and the pages to put in the new one.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Extract pages from a PDF
+        api_response = api_instance.extract_pages(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->extract_pages:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->extract_pages: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**ExtractPagesRequest**](ExtractPagesRequest.md)| The PDF, and the pages to put in the new one. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **flatten_pdf**
+> Job flatten_pdf(body, wait=wait, idempotency_key=idempotency_key)
+
+Flatten a PDF
+
+Draws a PDF's form fields and annotations into its pages, so they can't be changed.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.flatten_pdf_request import FlattenPdfRequest
+from docspring.models.job import Job
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {input={type=url, url=https://example.com/contract.pdf}, metadata={user_id=42}} # FlattenPdfRequest | The PDF whose form fields and annotations become part of its pages, so they can't be changed.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Flatten a PDF
+        api_response = api_instance.flatten_pdf(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->flatten_pdf:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->flatten_pdf: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**FlattenPdfRequest**](FlattenPdfRequest.md)| The PDF whose form fields and annotations become part of its pages, so they can't be changed. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
@@ -3138,6 +3812,88 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | folder found |  -  |
 **404** | folder not found |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **get_job**
+> Job get_job(job_id)
+
+Get a job
+
+Returns a job, with temporary links to download the files it made once it has run.
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.job import Job
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    job_id = 'job_1234567890abcdef05' # str | The job's ID.
+
+    try:
+        # Get a job
+        api_response = api_instance.get_job(job_id)
+        print("The response of Client->get_job:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->get_job: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **job_id** | **str**| The job's ID. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | job |  -  |
+**404** | job not found |  -  |
 **401** | authentication failed |  -  |
 **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -3917,8 +4673,9 @@ Name | Type | Description  | Notes
 
 Get images of a template's pages
 
-Returns a JPEG image of each page of a PDF template's PDF, with temporary links to download them: the draft's
-PDF, or a published version's. Use them to see the pages that fields are placed on.
+Returns a JPEG image of each page of a PDF template, with temporary links to download them: the draft's
+pages, or a published version's. Use them to see the pages that fields are placed on. They're the pages
+the template's generated PDFs have, in their order (its `page_list`).
 
 
 ### Example
@@ -4249,6 +5006,196 @@ Name | Type | Description  | Notes
 **404** | webhook not found |  -  |
 **401** | authentication failed |  -  |
 **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **html_to_pdf**
+> Job html_to_pdf(body, wait=wait, idempotency_key=idempotency_key)
+
+Convert HTML to a PDF
+
+Converts a page of HTML and CSS to PDF, with the page size, margins, header and footer you send. DocSpring's Standard engine converts it, which doesn't run JavaScript: a page with a script element fails. To fill a page in with data, make it an HTML template instead.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.htmlto_pdf_request import HTMLToPdfRequest
+from docspring.models.job import Job
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"html":"<html><head><style>h1 { color: #0b5fff; }</style></head><body><h1>Invoice 42</h1><p>Due on 1 November.</p></body></html>","footer_html":"<p style="font-size: 9pt">Page <span class="pageNumber"></span></p>","metadata":{"user_id":42},"page_size":"A4","margin":{"top":"20mm","bottom":"20mm"}} # HTMLToPdfRequest | A page of HTML to convert to PDF, as `html` or as a file in `input` (one of them), with the page's settings. The Standard engine converts it unless you ask for Chromium: it doesn't run JavaScript, so a page with a script element fails with a message that says to send `engine` `chromium`. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can't be downloaded fails the job with a message naming it.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Convert HTML to a PDF
+        api_response = api_instance.html_to_pdf(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->html_to_pdf:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->html_to_pdf: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**HTMLToPdfRequest**](HTMLToPdfRequest.md)| A page of HTML to convert to PDF, as `html` or as a file in `input` (one of them), with the page's settings. The Standard engine converts it unless you ask for Chromium: it doesn't run JavaScript, so a page with a script element fails with a message that says to send `engine` `chromium`. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can't be downloaded fails the job with a message naming it. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid document or page |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **images_to_pdf**
+> Job images_to_pdf(body, wait=wait, idempotency_key=idempotency_key)
+
+Convert images to a PDF
+
+Makes a PDF with one PNG or JPEG image on each page, in order.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.images_to_pdf_request import ImagesToPdfRequest
+from docspring.models.job import Job
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"inputs":[{"type":"url","url":"https://example.com/scan-1.png"},{"type":"url","url":"https://example.com/scan-2.jpg","filename":"receipt.jpg"}],"metadata":{"user_id":42},"page_size":"a4"} # ImagesToPdfRequest | The PNG and JPEG images, one per page, in order.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Convert images to a PDF
+        api_response = api_instance.images_to_pdf(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->images_to_pdf:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->images_to_pdf: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**ImagesToPdfRequest**](ImagesToPdfRequest.md)| The PNG and JPEG images, one per page, in order. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
@@ -4764,6 +5711,92 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | folders in a folder |  -  |
 **422** | invalid query parameters |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **list_jobs**
+> JobList list_jobs(operation=operation, limit=limit, cursor=cursor)
+
+List jobs
+
+Returns the jobs in your account, newest first, one page at a time. Filter them by tool with `operation`.
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.job_list import JobList
+from docspring.models.job_operation_filter import JobOperationFilter
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    operation = docspring.JobOperationFilter() # JobOperationFilter | Only list jobs that ran this tool. (optional)
+    limit = 50 # int | How many items to return (1-100, default 50). (optional) (default to 50)
+    cursor = 'cursor_example' # str | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. (optional)
+
+    try:
+        # List jobs
+        api_response = api_instance.list_jobs(operation=operation, limit=limit, cursor=cursor)
+        print("The response of Client->list_jobs:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->list_jobs: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **operation** | [**JobOperationFilter**](.md)| Only list jobs that ran this tool. | [optional] 
+ **limit** | **int**| How many items to return (1-100, default 50). | [optional] [default to 50]
+ **cursor** | **str**| The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | [optional] 
+
+### Return type
+
+[**JobList**](JobList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | jobs |  -  |
 **401** | authentication failed |  -  |
 **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -5344,6 +6377,101 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
+# **markdown_to_pdf**
+> Job markdown_to_pdf(body, wait=wait, idempotency_key=idempotency_key)
+
+Convert Markdown to a PDF
+
+Converts GitHub Flavored Markdown to PDF with DocSpring's stylesheet for Markdown, and your own CSS after it.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.job import Job
+from docspring.models.markdown_to_pdf_request import MarkdownToPdfRequest
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"markdown":"# Meeting notes\n\n- [x] Budget approved\n- [ ] Hire a designer\n","footer_html":"<p style="font-size: 9pt">Page <span class="pageNumber"></span></p>","metadata":{"user_id":42},"css":"h1 { font-family: Georgia, serif; }","landscape":true} # MarkdownToPdfRequest | Markdown to convert to PDF, as `markdown` or as a file in `input` (one of them), with the page's settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring's stylesheet for Markdown styles it, and your `css` is added after it.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Convert Markdown to a PDF
+        api_response = api_instance.markdown_to_pdf(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->markdown_to_pdf:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->markdown_to_pdf: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**MarkdownToPdfRequest**](MarkdownToPdfRequest.md)| Markdown to convert to PDF, as `markdown` or as a file in `input` (one of them), with the page's settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring's stylesheet for Markdown styles it, and your `css` is added after it. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid document or page |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
 # **move_folder**
 > Folder move_folder(folder_id, body, idempotency_key=idempotency_key)
 
@@ -5534,7 +6662,8 @@ API token or connected app belongs to (`notifications.email`), and `watch_url` s
 An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user
 asked for the ticket (`source: user`). For something that only got in the way, send feedback instead. Every
 API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24
-hours.
+hours. Tokens and keys DocSpring recognises, and the values of a submission's `data` object, are removed
+from tickets and replies before they're stored.
 
 
 ### Example
@@ -5612,6 +6741,196 @@ Name | Type | Description  | Notes
 **422** | ticket without a title |  -  |
 **401** | authentication failed |  -  |
 **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **pdf_to_images**
+> Job pdf_to_images(body, wait=wait, idempotency_key=idempotency_key)
+
+Render PDF pages as images
+
+Renders pages as PNG or JPEG images, one file per page, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.job import Job
+from docspring.models.pdfto_images_request import PDFToImagesRequest
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"input":{"type":"url","url":"https://example.com/contract.pdf"},"metadata":{"user_id":42},"format":"jpg","dpi":100,"quality":80,"pages":"1-3"} # PDFToImagesRequest | The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Render PDF pages as images
+        api_response = api_instance.pdf_to_images(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->pdf_to_images:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->pdf_to_images: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**PDFToImagesRequest**](PDFToImagesRequest.md)| The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **pdf_to_text**
+> Job pdf_to_text(body, wait=wait, idempotency_key=idempotency_key)
+
+Extract text from a PDF
+
+Extracts a PDF's text into a .txt file, in reading order. Scanned pages have no text (there's no OCR yet).
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.job import Job
+from docspring.models.pdfto_text_request import PDFToTextRequest
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {input={type=url, url=https://example.com/contract.pdf}, metadata={user_id=42}} # PDFToTextRequest | The PDF whose text to extract into a .txt file. Scanned pages have no text (there's no OCR yet).
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Extract text from a PDF
+        api_response = api_instance.pdf_to_text(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->pdf_to_text:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->pdf_to_text: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**PDFToTextRequest**](PDFToTextRequest.md)| The PDF whose text to extract into a .txt file. Scanned pages have no text (there's no OCR yet). | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
@@ -6157,6 +7476,101 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
+# **rotate_pages**
+> Job rotate_pages(body, wait=wait, idempotency_key=idempotency_key)
+
+Rotate pages
+
+Turns pages by 90, 180 or 270 degrees, added to each page's own rotation.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.job import Job
+from docspring.models.rotate_pages_request import RotatePagesRequest
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"input":{"type":"url","url":"https://example.com/contract.pdf"},"metadata":{"user_id":42},"angle":90,"pages":"2-z"} # RotatePagesRequest | The PDF, and the pages to rotate.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Rotate pages
+        api_response = api_instance.rotate_pages(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->rotate_pages:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->rotate_pages: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**RotatePagesRequest**](RotatePagesRequest.md)| The PDF, and the pages to rotate. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
 # **send_account_email_action_test_email**
 > EmailActionTestEmail send_account_email_action_test_email(email_action_id, body=body, idempotency_key=idempotency_key)
 
@@ -6352,7 +7766,8 @@ afterwards.
 
 Nobody replies to feedback, and it can't be read back. When you're blocked or need an answer, open a support
 ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can
-send 50 pieces of feedback in 24 hours.
+send 50 pieces of feedback in 24 hours. Tokens and keys DocSpring recognises, and the values of a
+submission's `data` object, are removed before it's stored.
 
 
 ### Example
@@ -6430,6 +7845,102 @@ Name | Type | Description  | Notes
 **422** | invalid feedback |  -  |
 **401** | authentication failed |  -  |
 **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **split_pdf**
+> Job split_pdf(body, wait=wait, idempotency_key=idempotency_key)
+
+Split a PDF
+
+Splits a PDF into a file per page, a file every few pages (`pages_per_file`), or a file per range (`ranges`).
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.job import Job
+from docspring.models.split_pdf_request import SplitPdfRequest
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"input":{"type":"url","url":"https://example.com/contract.pdf"},"pages_per_file":2,"metadata":{"user_id":42},"expires_in":3600} # SplitPdfRequest | The PDF to split, and where to split it. A job makes at most 100 files.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Split a PDF
+        api_response = api_instance.split_pdf(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->split_pdf:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->split_pdf: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**SplitPdfRequest**](SplitPdfRequest.md)| The PDF to split, and where to split it. A job makes at most 100 files. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**409** | a request with the same Idempotency-Key is still being processed |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
@@ -7636,6 +9147,101 @@ Name | Type | Description  | Notes
 **200** | email domain verified |  -  |
 **401** | authentication failed |  -  |
 **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **watermark_pdf**
+> Job watermark_pdf(body, wait=wait, idempotency_key=idempotency_key)
+
+Watermark a PDF
+
+Puts text across the pages, such as CONFIDENTIAL, over or under their content.
+
+Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass
+`wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day
+after it finishes, unless you set `expires_in`.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.job import Job
+from docspring.models.watermark_pdf_request import WatermarkPdfRequest
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    body = {"input":{"type":"url","url":"https://example.com/contract.pdf"},"metadata":{"user_id":42},"text":"CONFIDENTIAL","color":"#cc0000","opacity":0.3} # WatermarkPdfRequest | The PDF, and the text to put across its pages.
+    wait = True # bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Watermark a PDF
+        api_response = api_instance.watermark_pdf(body, wait=wait, idempotency_key=idempotency_key)
+        print("The response of Client->watermark_pdf:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->watermark_pdf: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**WatermarkPdfRequest**](WatermarkPdfRequest.md)| The PDF, and the text to put across its pages. | 
+ **wait** | **bool**| Wait until the job has run before responding. Default true on sync.api hosts. | [optional] 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | job created |  -  |
+**422** | invalid inputs or options |  -  |
+**402** | not enough credits |  -  |
+**403** | an account on a legacy plan |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 

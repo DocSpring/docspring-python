@@ -40,6 +40,7 @@ class TestTemplatePageProcessingStatus(unittest.TestCase):
                 fields = 'pending',
                 ai_naming = 'failed',
                 ai_error = 'unavailable',
+                ai_daily_pool = True,
                 detected_boxes = [
                     [
                         1.337
@@ -52,6 +53,7 @@ class TestTemplatePageProcessingStatus(unittest.TestCase):
                 fields = 'pending',
                 ai_naming = 'failed',
                 ai_error = 'unavailable',
+                ai_daily_pool = True,
                 detected_boxes = [
                     [
                         1.337

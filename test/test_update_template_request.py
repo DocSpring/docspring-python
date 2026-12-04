@@ -41,6 +41,16 @@ class TestUpdateTemplateRequest(unittest.TestCase):
                 output_format = 'pdf',
                 parent_folder_id = '',
                 locked = True,
+                page_list = docspring.models.template_page_list_input.TemplatePageListInput(
+                    source_pages = 56, 
+                    pages = [
+                        56
+                        ], 
+                    blank_pages = [
+                        docspring.models.template_blank_page_input.TemplateBlankPageInput(
+                            width = 1.337, 
+                            height = 1.337, )
+                        ], ),
                 add_signature_request_submission_id_footers = True,
                 ai_field_naming_language = 'auto',
                 allow_additional_properties = True,
@@ -171,6 +181,8 @@ class TestUpdateTemplateRequest(unittest.TestCase):
                     margin_left = '', 
                     margin_right = '', ),
                 html_escape_data = True,
+                markdown = True,
+                html_engine = 'standard',
                 layout = { },
                 override_account_expiry = True,
                 sync_fields = True

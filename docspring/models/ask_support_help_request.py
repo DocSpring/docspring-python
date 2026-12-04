@@ -29,7 +29,7 @@ class AskSupportHelpRequest(BaseModel):
     """
     A question about DocSpring. Never include secrets, credentials or your users' data.
     """ # noqa: E501
-    question: StrictStr = Field(description="What you want to know, in a sentence or two. For a follow-up question, include what was asked and answered before that matters to it: each request is answered by itself.")
+    question: StrictStr = Field(description="What you want to know, in a sentence or two. For a follow-up, send the questions and answers so far as `conversation`.")
     tool: Optional[StrictStr] = Field(default=None, description="The API operation, MCP tool or CLI command involved, if any.")
     error: Optional[StrictStr] = Field(default=None, description="The exact error text, if any.")
     conversation: Optional[List[SupportHelpTurn]] = Field(default=None, description="For a chat: the questions and answers so far, oldest first, when `question` follows on from them. At most 40 turns: start a new conversation after that.")

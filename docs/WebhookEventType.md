@@ -24,6 +24,10 @@ An event that a webhook can subscribe to.
 
 * `COMBINED_PDF_DOT_FAILED` (value: `'combined_pdf.failed'`)
 
+* `JOB_DOT_PROCESSED` (value: `'job.processed'`)
+
+* `JOB_DOT_FAILED` (value: `'job.failed'`)
+
 * `SUBMISSION_BATCH_DOT_PROCESSED` (value: `'submission_batch.processed'`)
 
 * `SUBMISSION_BATCH_DOT_FAILED` (value: `'submission_batch.failed'`)
@@ -37,6 +41,8 @@ An event that a webhook can subscribe to.
 * `SIGNATURE_REQUEST_DOT_UPDATED` (value: `'signature_request.updated'`)
 
 * `COMBINED_PDF_DOT_EXPIRED` (value: `'combined_pdf.expired'`)
+
+* `JOB_DOT_EXPIRED` (value: `'job.expired'`)
 
 * `TEMPLATE_DOT_CREATED` (value: `'template.created'`)
 
