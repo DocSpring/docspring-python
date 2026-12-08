@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "4.8.0"
+__version__ = "4.9.0"
 
 # Define package exports
 __all__ = [
@@ -51,6 +51,7 @@ __all__ = [
     "CompressPdfRequest",
     "CopyTemplateRequest",
     "CreateAccountEmailActionRequest",
+    "CreateAccountSlackNotificationRequest",
     "CreateCombinedPdfRequest",
     "CreateCustomFileFromUploadRequest",
     "CreateEmailActionRequest",
@@ -58,6 +59,7 @@ __all__ = [
     "CreateFolderRequest",
     "CreateSignatureRequestEventRequest",
     "CreateSignatureRequestTokenRequest",
+    "CreateSlackNotificationRequest",
     "CreateSubmissionBatchRequest",
     "CreateSubmissionRequest",
     "CreateTemplatePreviewRequest",
@@ -185,6 +187,13 @@ __all__ = [
     "SignatureRequestToken",
     "SignatureRequestTokenType",
     "SigningOrder",
+    "SlackNotification",
+    "SlackNotificationCustomization",
+    "SlackNotificationEvent",
+    "SlackNotificationList",
+    "SlackNotificationSetting",
+    "SlackNotificationSubmissionType",
+    "SlackNotificationTestMessage",
     "SplitPdfRequest",
     "StringConditionType",
     "Submission",
@@ -276,9 +285,12 @@ __all__ = [
     "TextVerticalAlignment",
     "Typeface",
     "UpdateAccountEmailActionRequest",
+    "UpdateAccountSlackNotificationRequest",
     "UpdateEmailActionCustomizationRequest",
     "UpdateEmailActionRequest",
     "UpdateSignatureRequestRequest",
+    "UpdateSlackNotificationCustomizationRequest",
+    "UpdateSlackNotificationRequest",
     "UpdateTemplateDocumentRequest",
     "UpdateTemplateFieldsRequest",
     "UpdateTemplateRequest",
@@ -335,6 +347,7 @@ from docspring.models.combined_pdf_state import CombinedPdfState as CombinedPdfS
 from docspring.models.compress_pdf_request import CompressPdfRequest as CompressPdfRequest
 from docspring.models.copy_template_request import CopyTemplateRequest as CopyTemplateRequest
 from docspring.models.create_account_email_action_request import CreateAccountEmailActionRequest as CreateAccountEmailActionRequest
+from docspring.models.create_account_slack_notification_request import CreateAccountSlackNotificationRequest as CreateAccountSlackNotificationRequest
 from docspring.models.create_combined_pdf_request import CreateCombinedPdfRequest as CreateCombinedPdfRequest
 from docspring.models.create_custom_file_from_upload_request import CreateCustomFileFromUploadRequest as CreateCustomFileFromUploadRequest
 from docspring.models.create_email_action_request import CreateEmailActionRequest as CreateEmailActionRequest
@@ -342,6 +355,7 @@ from docspring.models.create_email_domain_request import CreateEmailDomainReques
 from docspring.models.create_folder_request import CreateFolderRequest as CreateFolderRequest
 from docspring.models.create_signature_request_event_request import CreateSignatureRequestEventRequest as CreateSignatureRequestEventRequest
 from docspring.models.create_signature_request_token_request import CreateSignatureRequestTokenRequest as CreateSignatureRequestTokenRequest
+from docspring.models.create_slack_notification_request import CreateSlackNotificationRequest as CreateSlackNotificationRequest
 from docspring.models.create_submission_batch_request import CreateSubmissionBatchRequest as CreateSubmissionBatchRequest
 from docspring.models.create_submission_request import CreateSubmissionRequest as CreateSubmissionRequest
 from docspring.models.create_template_preview_request import CreateTemplatePreviewRequest as CreateTemplatePreviewRequest
@@ -469,6 +483,13 @@ from docspring.models.signature_request_state import SignatureRequestState as Si
 from docspring.models.signature_request_token import SignatureRequestToken as SignatureRequestToken
 from docspring.models.signature_request_token_type import SignatureRequestTokenType as SignatureRequestTokenType
 from docspring.models.signing_order import SigningOrder as SigningOrder
+from docspring.models.slack_notification import SlackNotification as SlackNotification
+from docspring.models.slack_notification_customization import SlackNotificationCustomization as SlackNotificationCustomization
+from docspring.models.slack_notification_event import SlackNotificationEvent as SlackNotificationEvent
+from docspring.models.slack_notification_list import SlackNotificationList as SlackNotificationList
+from docspring.models.slack_notification_setting import SlackNotificationSetting as SlackNotificationSetting
+from docspring.models.slack_notification_submission_type import SlackNotificationSubmissionType as SlackNotificationSubmissionType
+from docspring.models.slack_notification_test_message import SlackNotificationTestMessage as SlackNotificationTestMessage
 from docspring.models.split_pdf_request import SplitPdfRequest as SplitPdfRequest
 from docspring.models.string_condition_type import StringConditionType as StringConditionType
 from docspring.models.submission import Submission as Submission
@@ -560,9 +581,12 @@ from docspring.models.text_overflow import TextOverflow as TextOverflow
 from docspring.models.text_vertical_alignment import TextVerticalAlignment as TextVerticalAlignment
 from docspring.models.typeface import Typeface as Typeface
 from docspring.models.update_account_email_action_request import UpdateAccountEmailActionRequest as UpdateAccountEmailActionRequest
+from docspring.models.update_account_slack_notification_request import UpdateAccountSlackNotificationRequest as UpdateAccountSlackNotificationRequest
 from docspring.models.update_email_action_customization_request import UpdateEmailActionCustomizationRequest as UpdateEmailActionCustomizationRequest
 from docspring.models.update_email_action_request import UpdateEmailActionRequest as UpdateEmailActionRequest
 from docspring.models.update_signature_request_request import UpdateSignatureRequestRequest as UpdateSignatureRequestRequest
+from docspring.models.update_slack_notification_customization_request import UpdateSlackNotificationCustomizationRequest as UpdateSlackNotificationCustomizationRequest
+from docspring.models.update_slack_notification_request import UpdateSlackNotificationRequest as UpdateSlackNotificationRequest
 from docspring.models.update_template_document_request import UpdateTemplateDocumentRequest as UpdateTemplateDocumentRequest
 from docspring.models.update_template_fields_request import UpdateTemplateFieldsRequest as UpdateTemplateFieldsRequest
 from docspring.models.update_template_request import UpdateTemplateRequest as UpdateTemplateRequest

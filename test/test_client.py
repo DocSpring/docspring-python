@@ -69,6 +69,13 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_create_account_slack_notification(self) -> None:
+        """Test case for create_account_slack_notification
+
+        Create an account Slack notification
+        """
+        pass
+
     def test_create_combined_pdf(self) -> None:
         """Test case for create_combined_pdf
 
@@ -115,6 +122,13 @@ class TestClient(unittest.TestCase):
         """Test case for create_signature_request_token
 
         Create a signature request token
+        """
+        pass
+
+    def test_create_slack_notification(self) -> None:
+        """Test case for create_slack_notification
+
+        Create a Slack notification
         """
         pass
 
@@ -167,6 +181,13 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_delete_account_slack_notification(self) -> None:
+        """Test case for delete_account_slack_notification
+
+        Delete an account Slack notification
+        """
+        pass
+
     def test_delete_custom_file(self) -> None:
         """Test case for delete_custom_file
 
@@ -206,6 +227,20 @@ class TestClient(unittest.TestCase):
         """Test case for delete_job
 
         Delete a job
+        """
+        pass
+
+    def test_delete_slack_notification(self) -> None:
+        """Test case for delete_slack_notification
+
+        Delete a Slack notification
+        """
+        pass
+
+    def test_delete_slack_notification_customization(self) -> None:
+        """Test case for delete_slack_notification_customization
+
+        Reset an account Slack notification's customization
         """
         pass
 
@@ -279,6 +314,13 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_get_account_slack_notification(self) -> None:
+        """Test case for get_account_slack_notification
+
+        Get an account Slack notification
+        """
+        pass
+
     def test_get_combined_pdf(self) -> None:
         """Test case for get_combined_pdf
 
@@ -332,6 +374,13 @@ class TestClient(unittest.TestCase):
         """Test case for get_signature_request
 
         Get a signature request
+        """
+        pass
+
+    def test_get_slack_notification(self) -> None:
+        """Test case for get_slack_notification
+
+        Get a Slack notification
         """
         pass
 
@@ -433,6 +482,13 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_list_account_slack_notifications(self) -> None:
+        """Test case for list_account_slack_notifications
+
+        List account Slack notifications
+        """
+        pass
+
     def test_list_combined_pdfs(self) -> None:
         """Test case for list_combined_pdfs
 
@@ -472,6 +528,13 @@ class TestClient(unittest.TestCase):
         """Test case for list_jobs
 
         List jobs
+        """
+        pass
+
+    def test_list_slack_notifications(self) -> None:
+        """Test case for list_slack_notifications
+
+        List Slack notifications
         """
         pass
 
@@ -615,10 +678,24 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_send_account_slack_notification_test_message(self) -> None:
+        """Test case for send_account_slack_notification_test_message
+
+        Send a test message for an account Slack notification
+        """
+        pass
+
     def test_send_email_action_test_email(self) -> None:
         """Test case for send_email_action_test_email
 
         Send a test email
+        """
+        pass
+
+    def test_send_slack_notification_test_message(self) -> None:
+        """Test case for send_slack_notification_test_message
+
+        Send a test Slack message
         """
         pass
 
@@ -650,6 +727,13 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_update_account_slack_notification(self) -> None:
+        """Test case for update_account_slack_notification
+
+        Update an account Slack notification
+        """
+        pass
+
     def test_update_email_action(self) -> None:
         """Test case for update_email_action
 
@@ -668,6 +752,20 @@ class TestClient(unittest.TestCase):
         """Test case for update_signature_request
 
         Update a signature request
+        """
+        pass
+
+    def test_update_slack_notification(self) -> None:
+        """Test case for update_slack_notification
+
+        Update a Slack notification
+        """
+        pass
+
+    def test_update_slack_notification_customization(self) -> None:
+        """Test case for update_slack_notification_customization
+
+        Customize an account Slack notification for a template
         """
         pass
 

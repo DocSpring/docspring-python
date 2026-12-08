@@ -78,7 +78,6 @@ class TestCreateTemplateRequest(unittest.TestCase):
                 success_message = '',
                 show_fill_again_button = True,
                 form_sections_in_order = True,
-                slack_webhook_url = '',
                 defaults = docspring.models.template_defaults_input.TemplateDefaultsInput(
                     typeface = null, 
                     font_size = 56, 

@@ -52,7 +52,8 @@ class TestErrorInfo(unittest.TestCase):
                 webhook_id = '',
                 email_action_id = '',
                 email_domain_id = '',
-                job_id = ''
+                job_id = '',
+                slack_notification_id = ''
             )
         else:
             return ErrorInfo(

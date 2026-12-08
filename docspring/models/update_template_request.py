@@ -80,7 +80,6 @@ class UpdateTemplateRequest(BaseModel):
     success_message: Optional[StrictStr] = Field(default=None, description="A message under the title of the web form's success screen, as plain text. Line breaks show, and web addresses become links. It can have variables such as `{{ data.first_name }}`.")
     show_fill_again_button: Optional[StrictBool] = Field(default=None, description="Whether the web form's success screen has a \"Fill out again\" button, which clears the form so someone can fill it in again.")
     form_sections_in_order: Optional[StrictBool] = Field(default=None, description="Whether a web form with sections makes people fill them out in order. When true, a later section stays locked until they reach it with Next. When false, they can open any section from the list, and Next and Submit still check their answers.")
-    slack_webhook_url: Optional[StrictStr] = Field(default=None, description="A Slack incoming webhook URL that is notified about the template's submissions. It's never returned; `has_slack_webhook_url` says if it's set.")
     defaults: Optional[TemplateDefaultsInput] = Field(default=None, description="The default style of the template's fields. Setting it replaces the whole object.")
     field_dependencies: Optional[List[TemplateFieldDependencyInput]] = Field(default=None, description="The template's conditional logic rules. Setting them replaces all of the rules.")
     field_groups: Optional[List[FieldGroupInput]] = Field(default=None, description="Changes to the settings of the template's field groups, each with the `name` of the group it changes. Settings left out keep their values, and groups left out are unchanged.")
@@ -101,7 +100,7 @@ class UpdateTemplateRequest(BaseModel):
     override_account_expiry: Optional[StrictBool] = Field(default=None, description="Whether the template's own expiry (`expire_submissions`, `expire_after` and `expiration_interval`) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account's expiry settings do. Turning `expire_submissions` on also turns this on, unless the same request sets it, and so does creating a template with `expire_submissions` on or off.")
     sync_fields: Optional[StrictBool] = Field(default=None, description="Add a field for each value the template's code or layout reads for the first time, with a type worked out from how it's used. Existing fields keep their settings, and a field you deleted while the code still read the value stays deleted. Default true. Set it to false to manage the fields yourself with the fields endpoints: a form field whose field isn't on the template then fails its submissions and previews. Only for HTML templates and page designs: a Word template takes it with its document, in PUT /templates/{template_id}/document or PUT /templates/{template_id}/document/upload.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "output_format", "parent_folder_id", "locked", "page_list", "add_signature_request_submission_id_footers", "ai_field_naming_language", "allow_additional_properties", "allow_skipping_optional_fields", "continue_before_optional_fields", "default_form_mode", "editable_submissions", "embed_domains", "embed_edit_allow_settings", "embed_edit_allow_versioning", "embed_edit_allow_document_replacement", "encrypt_pdfs", "encrypt_pdfs_password", "expire_submissions", "expire_after", "expiration_interval", "merge_audit_trail_pdf", "parse_dates_using_template_date_format", "public_submissions", "public_web_form", "redirect_url", "signature_request_email_attachments", "signature_request_from_address", "signature_request_include_signing_token", "signature_request_from_name", "signature_request_notification_emails", "signature_request_reply_to", "signature_request_signing_url", "success_title", "success_message", "show_fill_again_button", "form_sections_in_order", "slack_webhook_url", "defaults", "field_dependencies", "field_groups", "form_sections", "signer_roles", "signature_request_cc", "predefined_fields", "predefined_fields_sample_data", "html", "scss", "header_html", "footer_html", "html_engine_options", "html_escape_data", "markdown", "html_engine", "layout", "override_account_expiry", "sync_fields"]
+    __properties: ClassVar[List[str]] = ["name", "description", "output_format", "parent_folder_id", "locked", "page_list", "add_signature_request_submission_id_footers", "ai_field_naming_language", "allow_additional_properties", "allow_skipping_optional_fields", "continue_before_optional_fields", "default_form_mode", "editable_submissions", "embed_domains", "embed_edit_allow_settings", "embed_edit_allow_versioning", "embed_edit_allow_document_replacement", "encrypt_pdfs", "encrypt_pdfs_password", "expire_submissions", "expire_after", "expiration_interval", "merge_audit_trail_pdf", "parse_dates_using_template_date_format", "public_submissions", "public_web_form", "redirect_url", "signature_request_email_attachments", "signature_request_from_address", "signature_request_include_signing_token", "signature_request_from_name", "signature_request_notification_emails", "signature_request_reply_to", "signature_request_signing_url", "success_title", "success_message", "show_fill_again_button", "form_sections_in_order", "defaults", "field_dependencies", "field_groups", "form_sections", "signer_roles", "signature_request_cc", "predefined_fields", "predefined_fields_sample_data", "html", "scss", "header_html", "footer_html", "html_engine_options", "html_escape_data", "markdown", "html_engine", "layout", "override_account_expiry", "sync_fields"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -249,11 +248,6 @@ class UpdateTemplateRequest(BaseModel):
         if self.success_message is None and "success_message" in self.model_fields_set:
             _dict['success_message'] = None
 
-        # set to None if slack_webhook_url (nullable) is None
-        # and model_fields_set contains the field
-        if self.slack_webhook_url is None and "slack_webhook_url" in self.model_fields_set:
-            _dict['slack_webhook_url'] = None
-
         # set to None if predefined_fields_sample_data (nullable) is None
         # and model_fields_set contains the field
         if self.predefined_fields_sample_data is None and "predefined_fields_sample_data" in self.model_fields_set:
@@ -339,7 +333,6 @@ class UpdateTemplateRequest(BaseModel):
             "success_message": obj.get("success_message"),
             "show_fill_again_button": obj.get("show_fill_again_button"),
             "form_sections_in_order": obj.get("form_sections_in_order"),
-            "slack_webhook_url": obj.get("slack_webhook_url"),
             "defaults": TemplateDefaultsInput.from_dict(obj["defaults"]) if obj.get("defaults") is not None else None,
             "field_dependencies": [TemplateFieldDependencyInput.from_dict(_item) for _item in obj["field_dependencies"]] if obj.get("field_dependencies") is not None else None,
             "field_groups": [FieldGroupInput.from_dict(_item) for _item in obj["field_groups"]] if obj.get("field_groups") is not None else None,

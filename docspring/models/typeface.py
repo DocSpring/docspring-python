@@ -43,7 +43,7 @@ class Typeface(str, Enum):
     QUESTRIAL = 'Questrial'
     TIMES_NEW_ROMAN = 'Times New Roman'
     DANCING_SCRIPT = 'Dancing Script'
-    LOVTONY_SCRIPT = 'Lovtony Script'
+    MRS_SAINT_DELAFIELD = 'Mrs Saint Delafield'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

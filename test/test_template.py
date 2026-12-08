@@ -126,7 +126,6 @@ class TestTemplate(unittest.TestCase):
                 success_message = '',
                 show_fill_again_button = True,
                 form_sections_in_order = True,
-                has_slack_webhook_url = True,
                 last_changed_by = docspring.models.template_actor.TemplateActor(
                     type = null, 
                     user_id = '', 
@@ -280,7 +279,6 @@ class TestTemplate(unittest.TestCase):
                 success_message = '',
                 show_fill_again_button = True,
                 form_sections_in_order = True,
-                has_slack_webhook_url = True,
                 last_changed_by = docspring.models.template_actor.TemplateActor(
                     type = null, 
                     user_id = '', 
