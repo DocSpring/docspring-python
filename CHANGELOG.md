@@ -1,3 +1,10 @@
+### 4.9.1 [December 10, 2026]
+
+- Fix: a `Field`'s `shape_border_color` can be null. A shape whose border was cleared in the template editor, which is
+  drawn with no border, was listed with the default blue border color (`4A90E2`). update_template_fields,
+  add_template_fields and a submission's field_overrides (create_submission, create_submission_batch) take null to
+  clear it.
+
 ### 4.9.0 [December 8, 2026]
 
 - New: Slack notifications, which post to a Slack channel when a submission fails, a document is generated or someone

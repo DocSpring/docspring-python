@@ -1,6 +1,6 @@
 [project]
 name = "docspring"
-version = "4.9.0"
+version = "4.9.1"
 description = "DocSpring API"
 authors = [
   {name = "DocSpring",email = "support@docspring.com"},

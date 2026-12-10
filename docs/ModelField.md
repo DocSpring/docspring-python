@@ -74,7 +74,7 @@ Name | Type | Description | Notes
 **shape_type** | [**ShapeType**](ShapeType.md) | Shape display only: `square`, `rectangle`, `circle`, `ellipse`, `triangle` or `polygon`. A square or circle uses the smaller of `width` and `height`. | 
 **shape_sides** | **int** | Shape display only, with `shape_type` `polygon`: the number of sides, 3 to 12. | 
 **shape_border_width** | **int** | Shape display only: the width of the shape's border, in points. | 
-**shape_border_color** | **str** | Shape display only: the shape's border color, as a hex code. Null draws no border. | 
+**shape_border_color** | **str** | Shape display only: the shape's border color, as a hex code. Null: a shape with a fill color has no border. | 
 **shape_border_color_field_name** | **str** | Shape display only: the name of a data field whose value, a hex code, sets the border color for each submission. That field is added to the template's data schema, with `shape_border_color` as its default. | 
 **shape_border_color_field_required** | **bool** | Makes the `shape_border_color_field_name` field required. When it isn't required and a submission leaves it out, `shape_border_color` is used. | 
 **shape_fill_color** | **str** | Shape display only: the color that fills the shape, as a hex code. Null leaves it unfilled. | 

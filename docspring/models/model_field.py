@@ -112,7 +112,7 @@ class ModelField(BaseModel):
     shape_type: ShapeType = Field(description="Shape display only: `square`, `rectangle`, `circle`, `ellipse`, `triangle` or `polygon`. A square or circle uses the smaller of `width` and `height`.")
     shape_sides: StrictInt = Field(description="Shape display only, with `shape_type` `polygon`: the number of sides, 3 to 12.")
     shape_border_width: StrictInt = Field(description="Shape display only: the width of the shape's border, in points.")
-    shape_border_color: StrictStr = Field(description="Shape display only: the shape's border color, as a hex code. Null draws no border.")
+    shape_border_color: Optional[StrictStr] = Field(description="Shape display only: the shape's border color, as a hex code. Null: a shape with a fill color has no border.")
     shape_border_color_field_name: Optional[StrictStr] = Field(description="Shape display only: the name of a data field whose value, a hex code, sets the border color for each submission. That field is added to the template's data schema, with `shape_border_color` as its default.")
     shape_border_color_field_required: StrictBool = Field(description="Makes the `shape_border_color_field_name` field required. When it isn't required and a submission leaves it out, `shape_border_color` is used.")
     shape_fill_color: Optional[StrictStr] = Field(description="Shape display only: the color that fills the shape, as a hex code. Null leaves it unfilled.")
@@ -278,6 +278,11 @@ class ModelField(BaseModel):
         # and model_fields_set contains the field
         if self.background_color_field_name is None and "background_color_field_name" in self.model_fields_set:
             _dict['background_color_field_name'] = None
+
+        # set to None if shape_border_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.shape_border_color is None and "shape_border_color" in self.model_fields_set:
+            _dict['shape_border_color'] = None
 
         # set to None if shape_border_color_field_name (nullable) is None
         # and model_fields_set contains the field

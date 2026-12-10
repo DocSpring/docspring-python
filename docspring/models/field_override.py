@@ -91,7 +91,7 @@ class FieldOverride(BaseModel):
     shape_type: Optional[ShapeType] = Field(default=None, description="The shape a field with display_type `shape` draws.")
     shape_sides: Optional[StrictInt] = Field(default=None, description="The number of sides of a `polygon` shape.")
     shape_border_width: Optional[StrictInt] = Field(default=None, description="The width of a shape's border, in points, a whole number.")
-    shape_border_color: Optional[StrictStr] = Field(default=None, description="The color of a shape's border, as 6 hex digits without `#`.")
+    shape_border_color: Optional[StrictStr] = Field(default=None, description="The color of a shape's border, as 6 hex digits without `#`. Null for no border on a shape with a fill color.")
     shape_fill_color: Optional[StrictStr] = Field(default=None, description="The color a shape is filled with, as 6 hex digits without `#`. Null for no fill.")
     check_character: Optional[CheckCharacter] = Field(default=None, description="The character that a ticked check box prints.")
     check_color: Optional[StrictStr] = Field(default=None, description="The color of the check mark, as 6 hex digits without `#`. Null uses the template's default.")
@@ -206,6 +206,11 @@ class FieldOverride(BaseModel):
         # and model_fields_set contains the field
         if self.background_color is None and "background_color" in self.model_fields_set:
             _dict['background_color'] = None
+
+        # set to None if shape_border_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.shape_border_color is None and "shape_border_color" in self.model_fields_set:
+            _dict['shape_border_color'] = None
 
         # set to None if shape_fill_color (nullable) is None
         # and model_fields_set contains the field
