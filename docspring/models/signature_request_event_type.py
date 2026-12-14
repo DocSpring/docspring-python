@@ -35,6 +35,10 @@ class SignatureRequestEventType(str, Enum):
     ALL_COMPLETED = 'all_completed'
     EMAIL_BOUNCED = 'email_bounced'
     EMAIL_MARKED_AS_SPAM = 'email_marked_as_spam'
+    ADOPTED_SIGNATURE = 'adopted_signature'
+    ACCESS_CODE_VERIFIED = 'access_code_verified'
+    ACCESS_CODE_FAILED = 'access_code_failed'
+    SIGNER_CHANGED = 'signer_changed'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

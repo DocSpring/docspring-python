@@ -21,6 +21,7 @@ from docspring.models.ask_support_help_request import AskSupportHelpRequest
 from docspring.models.authentication_check import AuthenticationCheck
 from docspring.models.barcode_symbology import BarcodeSymbology
 from docspring.models.base64_job_source import Base64JobSource
+from docspring.models.cancel_submission_request import CancelSubmissionRequest
 from docspring.models.check_character import CheckCharacter
 from docspring.models.combined_field_type import CombinedFieldType
 from docspring.models.combined_pdf import CombinedPdf

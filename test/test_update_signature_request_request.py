@@ -36,6 +36,8 @@ class TestUpdateSignatureRequestRequest(unittest.TestCase):
         model = UpdateSignatureRequestRequest()
         if include_optional:
             return UpdateSignatureRequestRequest(
+                name = '',
+                email = '',
                 metadata = { },
                 auth_type = 'none',
                 auth_second_factor_type = 'none',
@@ -44,7 +46,8 @@ class TestUpdateSignatureRequestRequest(unittest.TestCase):
                 auth_session_id_hash = '',
                 auth_user_id_hash = '',
                 auth_username_hash = '',
-                auth_phone_number_hash = ''
+                auth_phone_number_hash = '',
+                access_code = ''
             )
         else:
             return UpdateSignatureRequestRequest(

@@ -45,6 +45,7 @@ class ErrorCode(str, Enum):
     INVALID_DATA = 'invalid_data'
     RATE_LIMITED = 'rate_limited'
     DAILY_EMAIL_LIMIT_REACHED = 'daily_email_limit_reached'
+    SENT_RECENTLY = 'sent_recently'
     SUPPORT_FEEDBACK_LIMIT_REACHED = 'support_feedback_limit_reached'
     SUPPORT_HELP_LIMIT_REACHED = 'support_help_limit_reached'
     SUPPORT_TICKET_LIMIT_REACHED = 'support_ticket_limit_reached'

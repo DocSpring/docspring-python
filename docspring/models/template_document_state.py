@@ -36,6 +36,8 @@ class TemplateDocumentState(str, Enum):
     DOWNLOAD_FAILED = 'download_failed'
     CONVERTING = 'converting'
     CONVERSION_FAILED = 'conversion_failed'
+    NOT_XFA_FORM = 'not_xfa_form'
+    UNREADABLE_XFA_FORM = 'unreadable_xfa_form'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

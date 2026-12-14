@@ -58,12 +58,13 @@ class SignatureRequest(BaseModel):
     auth_user_id_hash: Optional[StrictStr] = Field(description="Their user ID in your app, or a SHA-256 hash of a salt and the user ID.")
     auth_username_hash: Optional[StrictStr] = Field(description="Their username in your app, or a SHA-256 hash of a salt and the username.")
     auth_phone_number_hash: Optional[StrictStr] = Field(description="The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number.")
+    access_code_required: StrictBool = Field(description="Whether the signing page asks the person for an access code before it shows them anything. You set the code with `access_code` and give it to them yourself: DocSpring never sends it or shows it again.")
     ip_address: Optional[StrictStr] = Field(description="The IP address they completed the signature request from. Null in the events of a webhook that leaves out submission data.")
     user_agent: Optional[StrictStr] = Field(description="The User-Agent header of the browser they completed the signature request with. Null in the events of a webhook that leaves out submission data.")
     created_at: datetime = Field(description="When the signature request was created.")
     updated_at: datetime = Field(description="When the signature request was last updated.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "submission_id", "name", "email", "fields", "metadata", "role", "sort_order", "send_email", "signing_step", "sent_at", "email_status", "state", "data", "viewed_at", "completed_at", "declined_at", "auth_type", "auth_second_factor_type", "auth_provider", "auth_session_started_at", "auth_session_id_hash", "auth_user_id_hash", "auth_username_hash", "auth_phone_number_hash", "ip_address", "user_agent", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "submission_id", "name", "email", "fields", "metadata", "role", "sort_order", "send_email", "signing_step", "sent_at", "email_status", "state", "data", "viewed_at", "completed_at", "declined_at", "auth_type", "auth_second_factor_type", "auth_provider", "auth_session_started_at", "auth_session_id_hash", "auth_user_id_hash", "auth_username_hash", "auth_phone_number_hash", "access_code_required", "ip_address", "user_agent", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -238,6 +239,7 @@ class SignatureRequest(BaseModel):
             "auth_user_id_hash": obj.get("auth_user_id_hash"),
             "auth_username_hash": obj.get("auth_username_hash"),
             "auth_phone_number_hash": obj.get("auth_phone_number_hash"),
+            "access_code_required": obj.get("access_code_required"),
             "ip_address": obj.get("ip_address"),
             "user_agent": obj.get("user_agent"),
             "created_at": obj.get("created_at"),

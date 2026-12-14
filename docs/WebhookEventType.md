@@ -38,6 +38,8 @@ An event that a webhook can subscribe to.
 
 * `SUBMISSION_DOT_EXPIRED` (value: `'submission.expired'`)
 
+* `SUBMISSION_DOT_CANCELLED` (value: `'submission.cancelled'`)
+
 * `SIGNATURE_REQUEST_DOT_UPDATED` (value: `'signature_request.updated'`)
 
 * `COMBINED_PDF_DOT_EXPIRED` (value: `'combined_pdf.expired'`)

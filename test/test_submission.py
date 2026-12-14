@@ -77,7 +77,9 @@ class TestSubmission(unittest.TestCase):
                 output_formats = [
                     'pdf'
                     ],
-                preview_generated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                preview_generated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                cancelled_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                cancellation_reason = ''
             )
         else:
             return Submission(
@@ -123,6 +125,8 @@ class TestSubmission(unittest.TestCase):
                     'pdf'
                     ],
                 preview_generated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                cancelled_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                cancellation_reason = '',
         )
         """
 

@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "4.9.1"
+__version__ = "4.10.0"
 
 # Define package exports
 __all__ = [
@@ -37,6 +37,7 @@ __all__ = [
     "AuthenticationCheck",
     "BarcodeSymbology",
     "Base64JobSource",
+    "CancelSubmissionRequest",
     "CheckCharacter",
     "CombinedFieldType",
     "CombinedPdf",
@@ -333,6 +334,7 @@ from docspring.models.ask_support_help_request import AskSupportHelpRequest as A
 from docspring.models.authentication_check import AuthenticationCheck as AuthenticationCheck
 from docspring.models.barcode_symbology import BarcodeSymbology as BarcodeSymbology
 from docspring.models.base64_job_source import Base64JobSource as Base64JobSource
+from docspring.models.cancel_submission_request import CancelSubmissionRequest as CancelSubmissionRequest
 from docspring.models.check_character import CheckCharacter as CheckCharacter
 from docspring.models.combined_field_type import CombinedFieldType as CombinedFieldType
 from docspring.models.combined_pdf import CombinedPdf as CombinedPdf

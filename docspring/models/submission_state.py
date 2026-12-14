@@ -40,6 +40,7 @@ class SubmissionState(str, Enum):
     LICENSE_REVOKED = 'license_revoked'
     ACCIDENTAL = 'accidental'
     DECLINED = 'declined'
+    CANCELLED = 'cancelled'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

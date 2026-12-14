@@ -51,6 +51,7 @@ class TestSignatureRequestInput(unittest.TestCase):
                 auth_user_id_hash = '',
                 auth_username_hash = '',
                 auth_phone_number_hash = '',
+                access_code = '',
                 ignore_unknown_fields = True,
                 prefilled_values_editable = True,
                 send_email = True,

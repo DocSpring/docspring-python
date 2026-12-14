@@ -44,6 +44,7 @@ class WebhookEventType(str, Enum):
     SUBMISSION_DOT_CREATED = 'submission.created'
     SUBMISSION_DOT_UPDATED = 'submission.updated'
     SUBMISSION_DOT_EXPIRED = 'submission.expired'
+    SUBMISSION_DOT_CANCELLED = 'submission.cancelled'
     SIGNATURE_REQUEST_DOT_UPDATED = 'signature_request.updated'
     COMBINED_PDF_DOT_EXPIRED = 'combined_pdf.expired'
     JOB_DOT_EXPIRED = 'job.expired'

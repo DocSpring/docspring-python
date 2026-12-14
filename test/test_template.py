@@ -113,6 +113,7 @@ class TestTemplate(unittest.TestCase):
                 public_submissions = True,
                 public_web_form = True,
                 redirect_url = '',
+                signature_request_disclosure_url = '',
                 signature_request_email_attachments = 'attachment',
                 signature_request_from_address = '',
                 signature_request_include_signing_token = True,
@@ -185,7 +186,8 @@ class TestTemplate(unittest.TestCase):
                 versions = [
                     { }
                     ],
-                override_account_expiry = True
+                override_account_expiry = True,
+                single_use = True
             )
         else:
             return Template(
@@ -266,6 +268,7 @@ class TestTemplate(unittest.TestCase):
                 public_submissions = True,
                 public_web_form = True,
                 redirect_url = '',
+                signature_request_disclosure_url = '',
                 signature_request_email_attachments = 'attachment',
                 signature_request_from_address = '',
                 signature_request_include_signing_token = True,
@@ -339,6 +342,7 @@ class TestTemplate(unittest.TestCase):
                     { }
                     ],
                 override_account_expiry = True,
+                single_use = True,
         )
         """
 

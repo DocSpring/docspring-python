@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**add_page_numbers**](Client.md#add_page_numbers) | **POST** /jobs/add_page_numbers | Add page numbers
 [**add_template_fields**](Client.md#add_template_fields) | **POST** /templates/{template_id}/fields | Add fields to a template
 [**ask_support_help**](Client.md#ask_support_help) | **POST** /support/help | Ask for help
+[**cancel_submission**](Client.md#cancel_submission) | **POST** /submissions/{submission_id}/cancel | Cancel a submission's signature requests
 [**compress_pdf**](Client.md#compress_pdf) | **POST** /jobs/compress_pdf | Compress a PDF
 [**copy_template**](Client.md#copy_template) | **POST** /templates/{template_id}/copy | Copy a template
 [**create_account_email_action**](Client.md#create_account_email_action) | **POST** /email_actions | Create an account email action
@@ -19,8 +20,8 @@ Method | HTTP request | Description
 [**create_signature_request_event**](Client.md#create_signature_request_event) | **POST** /signature_requests/{signature_request_id}/events | Record a signature request event
 [**create_signature_request_token**](Client.md#create_signature_request_token) | **POST** /signature_requests/{signature_request_id}/tokens | Create a signature request token
 [**create_slack_notification**](Client.md#create_slack_notification) | **POST** /templates/{template_id}/slack_notifications | Create a Slack notification
-[**create_submission**](Client.md#create_submission) | **POST** /templates/{template_id}/submissions | Generate a PDF
-[**create_submission_batch**](Client.md#create_submission_batch) | **POST** /submissions/batches | Generate PDFs in a batch
+[**create_submission**](Client.md#create_submission) | **POST** /templates/{template_id}/submissions | Create a submission
+[**create_submission_batch**](Client.md#create_submission_batch) | **POST** /submissions/batches | Create a submission batch
 [**create_template**](Client.md#create_template) | **POST** /templates | Create a template
 [**create_template_preview**](Client.md#create_template_preview) | **POST** /templates/{template_id}/previews | Preview a template with data
 [**create_webhook**](Client.md#create_webhook) | **POST** /webhooks | Create a webhook
@@ -99,6 +100,7 @@ Method | HTTP request | Description
 [**send_account_email_action_test_email**](Client.md#send_account_email_action_test_email) | **POST** /email_actions/{email_action_id}/test_email | Send a test email for an account email action
 [**send_account_slack_notification_test_message**](Client.md#send_account_slack_notification_test_message) | **POST** /slack_notifications/{slack_notification_id}/test_message | Send a test message for an account Slack notification
 [**send_email_action_test_email**](Client.md#send_email_action_test_email) | **POST** /templates/{template_id}/email_actions/{email_action_id}/test_email | Send a test email
+[**send_signature_request**](Client.md#send_signature_request) | **POST** /signature_requests/{signature_request_id}/send | Send a signature request
 [**send_slack_notification_test_message**](Client.md#send_slack_notification_test_message) | **POST** /templates/{template_id}/slack_notifications/{slack_notification_id}/test_message | Send a test Slack message
 [**send_support_feedback**](Client.md#send_support_feedback) | **POST** /support/feedback | Send feedback
 [**split_pdf**](Client.md#split_pdf) | **POST** /jobs/split_pdf | Split a PDF
@@ -406,6 +408,101 @@ Name | Type | Description  | Notes
 **422** | question too short |  -  |
 **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's support_help_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
+# **cancel_submission**
+> Submission cancel_submission(submission_id, body, idempotency_key=idempotency_key)
+
+Cancel a submission's signature requests
+
+Cancels a submission's signature requests while a signer is still to finish. It's final: the submission's
+`state` becomes `cancelled`, no PDF is generated and no credits are used. Signing links say the request was
+cancelled, and each signer DocSpring had emailed a link gets an email, with your `reason` if you give one.
+
+A submission whose signers have all finished can't be cancelled, nor one that was declined or has expired.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.cancel_submission_request import CancelSubmissionRequest
+from docspring.models.submission import Submission
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    submission_id = 'sub_1234567890abcdef03' # str | The submission's ID.
+    body = {"reason":"The lease terms changed. We will send a new one."} # CancelSubmissionRequest | Why the signature requests are cancelled. The body can be left out.
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Cancel a submission's signature requests
+        api_response = api_instance.cancel_submission(submission_id, body, idempotency_key=idempotency_key)
+        print("The response of Client->cancel_submission:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->cancel_submission: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **submission_id** | **str**| The submission's ID. | 
+ **body** | [**CancelSubmissionRequest**](CancelSubmissionRequest.md)| Why the signature requests are cancelled. The body can be left out. | 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**Submission**](Submission.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | signature requests cancelled |  -  |
+**409** | the signature requests can't be cancelled |  -  |
+**403** | a test API token and a live submission |  -  |
+**422** | reason too long |  -  |
+**404** | submission not found |  -  |
+**401** | authentication failed |  -  |
+**429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
@@ -1517,16 +1614,17 @@ Name | Type | Description  | Notes
 # **create_submission**
 > Submission create_submission(template_id, body, version=version, wait=wait, idempotency_key=idempotency_key)
 
-Generate a PDF
+Create a submission
 
-Creates a submission: fills in a template with your data and generates a PDF. The PDF is generated in the
-background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET
-/submissions/{submission_id} until `state` isn't `pending`.
+Creates a submission: fills in a template with your data and makes its document, a PDF, or a Word template's
+Word document or OpenDocument file (`output_formats`). It's made in the background: on sync.api hosts the
+request waits for it (unless you pass `wait=false`), otherwise poll GET /submissions/{submission_id} until
+`state` isn't `pending`.
 
 Data that doesn't match the template's fields returns a 422 with an `invalid_data` error. The submission
 is still saved, with its errors, so you can find it in DocSpring: the error's `submission_id` is its ID.
 
-With `signature_requests`, the PDF is generated once everyone has signed. DocSpring emails each signer a
+With `signature_requests`, the document is made once everyone has signed. DocSpring emails each signer a
 link to sign, unless `send_email` is false, and can send reminders and the completed document.
 
 
@@ -1569,7 +1667,7 @@ with docspring.ApiClient(configuration) as api_client:
     idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
 
     try:
-        # Generate a PDF
+        # Create a submission
         api_response = api_instance.create_submission(template_id, body, version=version, wait=wait, idempotency_key=idempotency_key)
         print("The response of Client->create_submission:\n")
         pprint(api_response)
@@ -1622,11 +1720,12 @@ Name | Type | Description  | Notes
 # **create_submission_batch**
 > SubmissionBatch create_submission_batch(body, wait=wait, idempotency_key=idempotency_key)
 
-Generate PDFs in a batch
+Create a submission batch
 
-Creates up to 50 submissions in one request, from one template or several. The PDFs are only generated when
-every submission is valid. On sync.api hosts the request waits until every PDF has been generated (unless you
-pass `wait=false`), otherwise poll GET /submissions/batches/{submission_batch_id} until `processed_at` is set.
+Creates up to 50 submissions in one request, from one template or several. Their documents (PDFs, or Word
+templates' Word documents or OpenDocument files) are only made when every submission is valid. On sync.api
+hosts the request waits until every one has been made (unless you pass `wait=false`), otherwise poll GET
+/submissions/batches/{submission_batch_id} until `processed_at` is set.
 
 When any submission is invalid, nothing is generated and the request returns a 422. Submissions whose data
 doesn't match their template's fields are still saved with their errors (an `invalid_data` error, with each
@@ -1670,7 +1769,7 @@ with docspring.ApiClient(configuration) as api_client:
     idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
 
     try:
-        # Generate PDFs in a batch
+        # Create a submission batch
         api_response = api_instance.create_submission_batch(body, wait=wait, idempotency_key=idempotency_key)
         print("The response of Client->create_submission_batch:\n")
         pprint(api_response)
@@ -8651,6 +8750,97 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
 
+# **send_signature_request**
+> SignatureRequest send_signature_request(signature_request_id, idempotency_key=idempotency_key)
+
+Send a signature request
+
+Emails the person their signing link, for the first time or again. Every email has a fresh link, which works
+for 7 days. For a submission whose signers DocSpring emails (created with `send_email`), and a signature
+request that's pending, has an email address and whose turn has come when the signers sign in order.
+
+A person can be sent their link once every 10 minutes: a sooner request gets a 429 with a `Retry-After`
+header. The email counts toward the account's daily limit.
+
+
+### Example
+
+* Basic Authentication (api_token_basic):
+
+```python
+import docspring
+from docspring.models.signature_request import SignatureRequest
+from docspring.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://sync.api.docspring.com/api/v2
+# See configuration.py for a list of all supported configuration parameters.
+configuration = docspring.Configuration(
+    host = "https://sync.api.docspring.com/api/v2"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: api_token_basic
+configuration = docspring.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Enter a context with an instance of the API client
+with docspring.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = docspring.Client(api_client)
+    signature_request_id = 'srq_1234567890abcdef01' # str | The signature request's ID.
+    idempotency_key = 'idempotency_key_example' # str | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+    try:
+        # Send a signature request
+        api_response = api_instance.send_signature_request(signature_request_id, idempotency_key=idempotency_key)
+        print("The response of Client->send_signature_request:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Client->send_signature_request: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **signature_request_id** | **str**| The signature request's ID. | 
+ **idempotency_key** | **str**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] 
+
+### Return type
+
+[**SignatureRequest**](SignatureRequest.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | signing link emailed |  -  |
+**429** | sent less than 10 minutes ago, or too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+**409** | the signing link can't be sent |  -  |
+**404** | signature request not found |  -  |
+**401** | authentication failed |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods) [[Back to Model list]](../README.md#methods) [[Back to README]](../README.md)
+
 # **send_slack_notification_test_message**
 > SlackNotificationTestMessage send_slack_notification_test_message(template_id, slack_notification_id, idempotency_key=idempotency_key)
 
@@ -9383,9 +9573,12 @@ Name | Type | Description  | Notes
 
 Update a signature request
 
-Changes a pending signature request's metadata, or how your app authenticated the person (for the audit trail).
-Once the person has opened it, only its metadata can be changed, and a completed or declined signature
-request can't be changed.
+Changes a pending signature request: the person's name or email address, its metadata, or how your app
+authenticated the person (for the audit trail). Once the person has opened it, only the name, the email
+address and the metadata can be changed, and a completed or declined signature request can't be changed.
+
+A new email address (not only a change of case) stops every signing link made for the old one. When DocSpring
+had emailed the person their link, it emails the new address a fresh one.
 
 
 ### Example
@@ -10071,13 +10264,13 @@ configuration = docspring.Configuration(
 with docspring.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = docspring.Client(api_client)
-    document = None # bytes | A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it).
+    document = None # bytes | A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). A PDF whose XFA form draws its own pages (a dynamic XFA form) makes an XFA Form; to make one from a static XFA form, use POST /templates with `template_type` `xfa_form`. DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it).
     wait = True # bool | Wait until the PDF has been processed, a `document_url`'s PDF or Word document downloaded, and an OpenDocument file converted, before responding. Default true on sync.api hosts. (optional)
     name = 'name_example' # str | The template's name. (optional)
     description = 'description_example' # str | The template's description. (optional)
     parent_folder_id = 'parent_folder_id_example' # str | The folder to put the template in. Left out, it's created at the root. (optional)
     ai_field_naming_language = docspring.AiFieldNamingLanguage() # AiFieldNamingLanguage | The language AI field setup names fields in: `auto` uses the form's language when it's written in the Latin alphabet without accents, and English otherwise; `english` always uses English; `form_language` uses the form's language and script. Default: your account's template settings. (optional)
-    detect_fields = True # bool | Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. (optional)
+    detect_fields = True # bool | Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. An XFA Form's fields come from its form, so for one `detect_fields` only names them with AI, and the other field setup options don't apply. A dynamic XFA form sent as a `pdf` template becomes an XFA Form: `detect_fields` names its fields with AI unless `field_naming` is `preserve`. (optional)
     field_source = docspring.FieldSetupSource() # FieldSetupSource | With `detect_fields`, where the fields come from. `auto` (the default) imports the form fields of a fillable PDF and detects the fields of a PDF without them; `pdf_detection` detects the fields from the page layout, even on a fillable PDF; `pdf_form_fields` only imports the PDF's form fields. (optional)
     field_naming = docspring.FieldSetupNaming() # FieldSetupNaming | With `detect_fields`, how the fields are named. `ai` (the default) names them and sets their types and settings with AI; `preserve` keeps the names of the PDF's form fields, and AI only names the fields it detected. `preserve` needs `field_source` `auto` or `pdf_form_fields`. (optional)
     field_logic = docspring.FieldSetupLogic() # FieldSetupLogic | With `detect_fields`, whether AI reads the whole form once the fields are named and sets up conditional logic and required fields (`ai`) or not (`none`). Default: your account's template settings. (optional)
@@ -10102,13 +10295,13 @@ with docspring.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **document** | **bytes**| A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it). | 
+ **document** | **bytes**| A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). A PDF whose XFA form draws its own pages (a dynamic XFA form) makes an XFA Form; to make one from a static XFA form, use POST /templates with `template_type` `xfa_form`. DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it). | 
  **wait** | **bool**| Wait until the PDF has been processed, a `document_url`'s PDF or Word document downloaded, and an OpenDocument file converted, before responding. Default true on sync.api hosts. | [optional] 
  **name** | **str**| The template's name. | [optional] 
  **description** | **str**| The template's description. | [optional] 
  **parent_folder_id** | **str**| The folder to put the template in. Left out, it's created at the root. | [optional] 
  **ai_field_naming_language** | [**AiFieldNamingLanguage**](AiFieldNamingLanguage.md)| The language AI field setup names fields in: `auto` uses the form's language when it's written in the Latin alphabet without accents, and English otherwise; `english` always uses English; `form_language` uses the form's language and script. Default: your account's template settings. | [optional] 
- **detect_fields** | **bool**| Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. | [optional] 
+ **detect_fields** | **bool**| Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. An XFA Form's fields come from its form, so for one `detect_fields` only names them with AI, and the other field setup options don't apply. A dynamic XFA form sent as a `pdf` template becomes an XFA Form: `detect_fields` names its fields with AI unless `field_naming` is `preserve`. | [optional] 
  **field_source** | [**FieldSetupSource**](FieldSetupSource.md)| With `detect_fields`, where the fields come from. `auto` (the default) imports the form fields of a fillable PDF and detects the fields of a PDF without them; `pdf_detection` detects the fields from the page layout, even on a fillable PDF; `pdf_form_fields` only imports the PDF's form fields. | [optional] 
  **field_naming** | [**FieldSetupNaming**](FieldSetupNaming.md)| With `detect_fields`, how the fields are named. `ai` (the default) names them and sets their types and settings with AI; `preserve` keeps the names of the PDF's form fields, and AI only names the fields it detected. `preserve` needs `field_source` `auto` or `pdf_form_fields`. | [optional] 
  **field_logic** | [**FieldSetupLogic**](FieldSetupLogic.md)| With `detect_fields`, whether AI reads the whole form once the fields are named and sets up conditional logic and required fields (`ai`) or not (`none`). Default: your account's template settings. | [optional] 

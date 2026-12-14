@@ -31,6 +31,8 @@ class UpdateSignatureRequestRequest(BaseModel):
     """
     The settings to change. Properties left out keep their values.
     """ # noqa: E501
+    name: Optional[StrictStr] = Field(default=None, description="The name of the person the request is for.")
+    email: Optional[StrictStr] = Field(default=None, description="Their email address. Null when they have none.")
     metadata: Optional[Dict[str, Any]] = Field(default=None, description="Your own data about the signature request, such as an ID from your app.")
     auth_type: Optional[SignatureRequestAuthType] = Field(default=None, description="How your app authenticated the person before it showed them the signature request.")
     auth_second_factor_type: Optional[SignatureRequestAuthSecondFactorType] = Field(default=None, description="The second factor your app authenticated them with, if any.")
@@ -40,8 +42,9 @@ class UpdateSignatureRequestRequest(BaseModel):
     auth_user_id_hash: Optional[StrictStr] = Field(default=None, description="Their user ID in your app, or a SHA-256 hash of a salt and the user ID.")
     auth_username_hash: Optional[StrictStr] = Field(default=None, description="Their username in your app, or a SHA-256 hash of a salt and the username.")
     auth_phone_number_hash: Optional[StrictStr] = Field(default=None, description="The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number.")
+    access_code: Optional[StrictStr] = Field(default=None, description="A code the person has to enter before the signing page shows them anything: the document, its fields and the questions it asks first. Give it to them yourself, by phone or in person: DocSpring never sends it, keeps only a hash of it and never returns it (`access_code_required` says whether one is set). After 5 wrong codes their links are locked until you email them their link again (`POST /signature_requests/{signature_request_id}/send`) or change their name, email address or access code. A new token doesn't unlock them. Null removes the code.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["metadata", "auth_type", "auth_second_factor_type", "auth_provider", "auth_session_started_at", "auth_session_id_hash", "auth_user_id_hash", "auth_username_hash", "auth_phone_number_hash"]
+    __properties: ClassVar[List[str]] = ["name", "email", "metadata", "auth_type", "auth_second_factor_type", "auth_provider", "auth_session_started_at", "auth_session_id_hash", "auth_user_id_hash", "auth_username_hash", "auth_phone_number_hash", "access_code"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +93,16 @@ class UpdateSignatureRequestRequest(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
+        # set to None if email (nullable) is None
+        # and model_fields_set contains the field
+        if self.email is None and "email" in self.model_fields_set:
+            _dict['email'] = None
+
         # set to None if auth_provider (nullable) is None
         # and model_fields_set contains the field
         if self.auth_provider is None and "auth_provider" in self.model_fields_set:
@@ -120,6 +133,11 @@ class UpdateSignatureRequestRequest(BaseModel):
         if self.auth_phone_number_hash is None and "auth_phone_number_hash" in self.model_fields_set:
             _dict['auth_phone_number_hash'] = None
 
+        # set to None if access_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_code is None and "access_code" in self.model_fields_set:
+            _dict['access_code'] = None
+
         return _dict
 
     @classmethod
@@ -132,6 +150,8 @@ class UpdateSignatureRequestRequest(BaseModel):
             return cls.model_validate(obj, context={"skip_enum_validation": True})
 
         _obj = cls.model_validate({
+            "name": obj.get("name"),
+            "email": obj.get("email"),
             "metadata": obj.get("metadata"),
             "auth_type": obj.get("auth_type"),
             "auth_second_factor_type": obj.get("auth_second_factor_type"),
@@ -140,7 +160,8 @@ class UpdateSignatureRequestRequest(BaseModel):
             "auth_session_id_hash": obj.get("auth_session_id_hash"),
             "auth_user_id_hash": obj.get("auth_user_id_hash"),
             "auth_username_hash": obj.get("auth_username_hash"),
-            "auth_phone_number_hash": obj.get("auth_phone_number_hash")
+            "auth_phone_number_hash": obj.get("auth_phone_number_hash"),
+            "access_code": obj.get("access_code")
         }, context={"skip_enum_validation": True})
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -30,6 +30,8 @@ Where a submission is in its processing.
 
 * `DECLINED` (value: `'declined'`)
 
+* `CANCELLED` (value: `'cancelled'`)
+
 [[Back to Model list]](../README.md#methods) [[Back to API list]](../README.md#methods) [[Back to README]](../README.md)
 
 

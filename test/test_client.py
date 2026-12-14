@@ -48,6 +48,13 @@ class TestClient(unittest.TestCase):
         """
         pass
 
+    def test_cancel_submission(self) -> None:
+        """Test case for cancel_submission
+
+        Cancel a submission's signature requests
+        """
+        pass
+
     def test_compress_pdf(self) -> None:
         """Test case for compress_pdf
 
@@ -135,14 +142,14 @@ class TestClient(unittest.TestCase):
     def test_create_submission(self) -> None:
         """Test case for create_submission
 
-        Generate a PDF
+        Create a submission
         """
         pass
 
     def test_create_submission_batch(self) -> None:
         """Test case for create_submission_batch
 
-        Generate PDFs in a batch
+        Create a submission batch
         """
         pass
 
@@ -689,6 +696,13 @@ class TestClient(unittest.TestCase):
         """Test case for send_email_action_test_email
 
         Send a test email
+        """
+        pass
+
+    def test_send_signature_request(self) -> None:
+        """Test case for send_signature_request
+
+        Send a signature request
         """
         pass
 

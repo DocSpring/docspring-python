@@ -44,12 +44,13 @@ class SignatureRequestInput(BaseModel):
     auth_user_id_hash: Optional[StrictStr] = Field(default=None, description="Their user ID in your app, or a SHA-256 hash of a salt and the user ID.")
     auth_username_hash: Optional[StrictStr] = Field(default=None, description="Their username in your app, or a SHA-256 hash of a salt and the username.")
     auth_phone_number_hash: Optional[StrictStr] = Field(default=None, description="The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number.")
+    access_code: Optional[StrictStr] = Field(default=None, description="A code the person has to enter before the signing page shows them anything: the document, its fields and the questions it asks first. Give it to them yourself, by phone or in person: DocSpring never sends it, keeps only a hash of it and never returns it (`access_code_required` says whether one is set). After 5 wrong codes their links are locked until you email them their link again (`POST /signature_requests/{signature_request_id}/send`) or change their name, email address or access code. A new token doesn't unlock them.")
     ignore_unknown_fields: Optional[StrictBool] = Field(default=None, description="Leave out names in `fields` that the template doesn't have, for one field list that you send with several templates. Without it, an unknown name makes the submission `invalid_data`.")
     prefilled_values_editable: Optional[StrictBool] = Field(default=None, description="Let the person change the values that `data` already has for their fields. Without it, a field in `fields` that `data` fills in is a 422, and a field of their role that `data` fills in is the sender's.")
     send_email: Optional[StrictBool] = Field(default=None, description="Whether DocSpring emails this person their signing link. Default: the submission's `send_email`. Set it to false for someone who signs in your app (embedded signing) or whose link you send yourself. When DocSpring emails them, `email` is required and `auth_type` is `email_link` (the default). Otherwise `auth_type` is required.")
     signing_step: Optional[StrictInt] = Field(default=None, description="When this person signs, with `signing_order: sequential`: everyone in step 1 first, then step 2, and so on. People in the same step sign in any order. Only the order of the numbers matters. Either every signature request has a `signing_step` or none does; without them, each person is a step of their own, in the order of `signature_requests`.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "email", "fields", "metadata", "role", "auth_type", "auth_second_factor_type", "auth_provider", "auth_session_started_at", "auth_session_id_hash", "auth_user_id_hash", "auth_username_hash", "auth_phone_number_hash", "ignore_unknown_fields", "prefilled_values_editable", "send_email", "signing_step"]
+    __properties: ClassVar[List[str]] = ["name", "email", "fields", "metadata", "role", "auth_type", "auth_second_factor_type", "auth_provider", "auth_session_started_at", "auth_session_id_hash", "auth_user_id_hash", "auth_username_hash", "auth_phone_number_hash", "access_code", "ignore_unknown_fields", "prefilled_values_editable", "send_email", "signing_step"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -138,6 +139,11 @@ class SignatureRequestInput(BaseModel):
         if self.auth_phone_number_hash is None and "auth_phone_number_hash" in self.model_fields_set:
             _dict['auth_phone_number_hash'] = None
 
+        # set to None if access_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_code is None and "access_code" in self.model_fields_set:
+            _dict['access_code'] = None
+
         return _dict
 
     @classmethod
@@ -163,6 +169,7 @@ class SignatureRequestInput(BaseModel):
             "auth_user_id_hash": obj.get("auth_user_id_hash"),
             "auth_username_hash": obj.get("auth_username_hash"),
             "auth_phone_number_hash": obj.get("auth_phone_number_hash"),
+            "access_code": obj.get("access_code"),
             "ignore_unknown_fields": obj.get("ignore_unknown_fields"),
             "prefilled_values_editable": obj.get("prefilled_values_editable"),
             "send_email": obj.get("send_email"),

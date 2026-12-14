@@ -31,6 +31,7 @@ class TemplateType(str, Enum):
     HTML = 'html'
     DOCX = 'docx'
     PAGE_DESIGNER = 'page_designer'
+    XFA_FORM = 'xfa_form'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

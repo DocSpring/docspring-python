@@ -10,6 +10,7 @@ docs/AskSupportHelpRequest.md
 docs/AuthenticationCheck.md
 docs/BarcodeSymbology.md
 docs/Base64JobSource.md
+docs/CancelSubmissionRequest.md
 docs/CheckCharacter.md
 docs/Client.md
 docs/CombinedFieldType.md
@@ -296,6 +297,7 @@ docspring/models/ask_support_help_request.py
 docspring/models/authentication_check.py
 docspring/models/barcode_symbology.py
 docspring/models/base64_job_source.py
+docspring/models/cancel_submission_request.py
 docspring/models/check_character.py
 docspring/models/combined_field_type.py
 docspring/models/combined_pdf.py
@@ -582,6 +584,7 @@ test/test_ask_support_help_request.py
 test/test_authentication_check.py
 test/test_barcode_symbology.py
 test/test_base64_job_source.py
+test/test_cancel_submission_request.py
 test/test_check_character.py
 test/test_client.py
 test/test_combined_field_type.py
